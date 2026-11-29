@@ -23,8 +23,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 #paper{background-color:var(--paper)}
 .legal{position:absolute;right:10px;bottom:6px;margin:0;font:400 9px/1 Syne,system-ui,sans-serif;letter-spacing:.06em;color:rgba(58,55,51,.42);z-index:5;pointer-events:none}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 55%,rgba(110,84,52,.10) 82%,rgba(90,66,40,.20));mix-blend-mode:multiply}
-#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.pol{position:absolute;width:112px;height:134px;margin:-67px 0 0 -56px;cursor:pointer;transition:opacity .4s;contain:layout;filter:drop-shadow(0 .5px .45px rgba(0,0,0,.26)) drop-shadow(.8px 2.6px 2.6px rgba(20,15,10,.20)) drop-shadow(2px 6px 7px rgba(20,15,10,.12));}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.pol{position:absolute;width:112px;height:134px;margin:-67px 0 0 -56px;cursor:pointer;transition:opacity .4s;contain:layout;box-shadow:0 .5px .6px rgba(0,0,0,.22),.8px 2.6px 3px rgba(20,15,10,.18),2px 6px 9px rgba(20,15,10,.12);}
+.pol.two{box-shadow:none;filter:drop-shadow(0 .5px .45px rgba(0,0,0,.26)) drop-shadow(.8px 2.6px 2.6px rgba(20,15,10,.20)) drop-shadow(2px 6px 7px rgba(20,15,10,.12))}
 
 
 .pol:hover{z-index:3}
@@ -158,7 +159,7 @@ const cls=[{w:.35,a:.42},{w:.55,a:.55},{w:.85,a:.62},{w:1.05,a:.7}];
 fetch('streets.json').then(r=>r.json()).then(S=>{paths=[0,1,2,3].map(c=>{const p=new Path2D();for(const dl of S.c[c]||[]){let x=dl[0],y=dl[1];p.moveTo(x/10*PX+OX,y/10*PX+OY);for(let i=2;i<dl.length;i+=2){x+=dl[i];y+=dl[i+1];p.lineTo(x/10*PX+OX,y/10*PX+OY)}}return p});draw()}).catch(()=>{});
 let s=1,tx=0,ty=0,fitS=1,lod=-1,dpr=Math.min(2,window.devicePixelRatio||1),raf=0;
 let M=0,R0={tx:0,ty:0,s:1},rT=0;const base=$('base');
-function size(){const r=app.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);M=Math.round(Math.max(r.width,r.height)*.3);
+function size(){const r=app.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);M=Math.round(Math.max(r.width,r.height)*.2);
   base.style.left=base.style.top=-M+'px';base.style.width=r.width+2*M+'px';base.style.height=r.height+2*M+'px';base.style.transformOrigin=`${M}px ${M}px`;
   cv.width=Math.round((r.width+2*M)*dpr);cv.height=Math.round((r.height+2*M)*dpr)}
 let lastK=-1,dirty=true;
