@@ -23,10 +23,5 @@
         }
       ]
     }
-  ],
-  "git": {
-    "deploymentEnabled": {
-      "stats": false
-    }
-  }
+  ]
 }
