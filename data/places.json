@@ -2404,17 +2404,6 @@
    "r": -1.36
   },
   {
-   "id": 216,
-   "label": "216",
-   "name": "Chez Chung",
-   "address": "49 Bd Gouvion-Saint-Cyr, 75017 Paris",
-   "arr": "17e",
-   "lat": 48.881922,
-   "lng": 2.286206,
-   "gmaps": "https://www.google.com/maps/search/?api=1&query=Chez%20Chung%2C%2049%20Bd%20Gouvion-Saint-Cyr%2C%2075017%20Paris&query_place_id=ChIJsYd-Ioxv5kcRREHy-1nTWnc",
-   "r": 2.1
-  },
-  {
    "id": 217,
    "label": "217",
    "name": "Délices de Shanghai",
