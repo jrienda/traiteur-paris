@@ -44,13 +44,13 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Fond uni couleur papier, sans texture (ni fibres ni taches) : seulement un grain fin monochrome (taille constante, suit le déplacement), au-dessus du trait. La feuille ne montre jamais de bord (zoom/pan bornés).
 - Encre brun-noir chaud, trait avec grain ; l'eau en bleu-gris aquarelle, avec grain aussi.
 - Seuls les lieux photographiés ont une carte ; les autres = points d'encre très discrets, non cliquables.
-- Façades détourées (`photos/<id>/cut.webp` + `cutthumb.webp`, champ `cut` dans visits.json) : contour précis tracé à la main, ombre intégrée à l'image, nom en dessous ; pas de coin plié. Les lieux sans `cut` gardent la carte photo.
+- Façades détourées (`photos/<id>/cut.webp` + `cutthumb.webp`, champ `cut` dans visits.json) : contour précis tracé à la main, ombre intégrée à l'image ; pas de coin plié. Tous les lieux ont un `cut` ; `provisional: true` = recadrage provisoire (obstacle devant), à refaire quand Javier renvoie une photo (régénérer front + cut, retirer provisional).
 - Carte : papier blanc chaud, ombres en couches. Photos affichées telles quelles (aucun filtre, vignette ni grain). Ne pas écrire « polaroid » dans l'interface.
 - Coin supérieur droit plié **uniquement** si photo secrète. Clic sur le coin → rotation 3D, le dos montre la photo secrète, **sans légende**, coin plié côté gauche.
-- Clic sur une carte → zoom vers le centre, fond assombri en sépia (pas noir), transition douce ; clic sur la carte → retour exact à sa place.
+- Clic sur une carte → zoom vers le centre, fond éclairci vers le blanc + flou gaussien de la carte (backdrop-filter), transitions douces ; clic sur la carte → retour exact à sa place.
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
-- Légendes : MAJUSCULES espacées, petites, toujours sur une seule ligne (fitCaps réduit la taille si besoin).
-- Zoom avant (s > fitS×2,2) : les cartes trop proches s'écartent (≤ ~30 % de chevauchement), reliées à leur point par un trait d'encre ; vue générale : pas d'écartement.
+- Pas de noms sous les façades (légendes masquées).
+- Zoom avant (s > fitS×2,2) : les façades trop proches s'écartent (quasi sans chevauchement), reliées à leur point par un trait d'encre ; vue générale : pas d'écartement.
 - Pas de boutons de contrôle visibles. Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
