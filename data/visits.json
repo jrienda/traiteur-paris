@@ -298,6 +298,17 @@
    "date": "2026-11-30",
    "front": "photos/217/front.webp",
    "back": "photos/217/back.webp"
+  },
+  {
+   "id": 309,
+   "date": "2026-11-30",
+   "front": "photos/309/front.webp"
+  },
+  {
+   "id": 310,
+   "date": "2026-11-30",
+   "front": "photos/310/front.webp",
+   "back": "photos/310/back.webp"
   }
  ]
 }

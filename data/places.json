@@ -3403,6 +3403,28 @@
    "lng": 2.3558199,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Mei%20Wei%20Xiang%2C%2028%20Rue%20au%20Maire%2C%2075003%20Paris&query_place_id=ChIJo9POtxpu5kcROi96lYyXiLI",
    "r": -1.96
+  },
+  {
+   "id": 309,
+   "label": "207b",
+   "name": "Le Pavillon du Ciel",
+   "address": "98 Rue de Lévis, 75017 Paris",
+   "arr": "17e",
+   "lat": 48.8850994,
+   "lng": 2.3111096,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Le%20Pavillon%20du%20Ciel%2C%2098%20Rue%20de%20L%C3%A9vis%2C%2075017%20Paris&query_place_id=ChIJVVVl8Lpv5kcRwL9as0fdkVY",
+   "r": 0.95
+  },
+  {
+   "id": 310,
+   "label": "210b",
+   "name": "Mianguan",
+   "address": "63 Rue Pierre Demours, 75017 Paris",
+   "arr": "17e",
+   "lat": 48.8831138,
+   "lng": 2.2982538,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Mianguan%2C%2063%20Rue%20Pierre%20Demours%2C%2075017%20Paris&query_place_id=ChIJnwtBjpZv5kcRCrz521OTGRI",
+   "r": 1.32
   }
  ]
 }
