@@ -24,7 +24,8 @@
   {
    "id": 13,
    "date": "2026-11-27",
-   "front": "photos/13/front.webp"
+   "front": "photos/13/front.webp",
+   "cut": "photos/13/cut.webp"
   },
   {
    "id": 14,
@@ -255,7 +256,8 @@
    "id": 207,
    "date": "2026-11-30",
    "front": "photos/207/front.webp",
-   "back": "photos/207/back.webp"
+   "back": "photos/207/back.webp",
+   "cut": "photos/207/cut.webp"
   },
   {
    "id": 208,
@@ -275,7 +277,8 @@
   {
    "id": 211,
    "date": "2026-11-30",
-   "front": "photos/211/front.webp"
+   "front": "photos/211/front.webp",
+   "cut": "photos/211/cut.webp"
   },
   {
    "id": 212,
@@ -285,13 +288,15 @@
   {
    "id": 213,
    "date": "2026-11-30",
-   "front": "photos/213/front.webp"
+   "front": "photos/213/front.webp",
+   "cut": "photos/213/cut.webp"
   },
   {
    "id": 215,
    "date": "2026-11-30",
    "front": "photos/215/front.webp",
-   "back": "photos/215/back.webp"
+   "back": "photos/215/back.webp",
+   "cut": "photos/215/cut.webp"
   },
   {
    "id": 217,
