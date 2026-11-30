@@ -50,7 +50,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Clic sur une carte → zoom vers le centre, fond éclairci vers le blanc + flou gaussien de la carte (backdrop-filter), transitions douces ; clic sur la carte → retour exact à sa place.
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
 - Pas de noms sous les façades (légendes masquées).
-- Zoom avant (s > fitS×2,2) : les façades trop proches s'écartent (quasi sans chevauchement), reliées à leur point par un trait d'encre ; vue générale : pas d'écartement.
+- Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
 - Pas de boutons de contrôle visibles. Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
