@@ -3414,6 +3414,17 @@
    "lng": 2.2982538,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Mianguan%2C%2063%20Rue%20Pierre%20Demours%2C%2075017%20Paris&query_place_id=ChIJnwtBjpZv5kcRCrz521OTGRI",
    "r": 1.32
+  },
+  {
+   "id": 311,
+   "label": "251b",
+   "name": "Shun Xin",
+   "address": "6 Rue d'Alleray, 75015 Paris",
+   "arr": "15e",
+   "lat": 48.8385195,
+   "lng": 2.3007051,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Shun%20Xin%2C%206%20Rue%20d%27Alleray%2C%2075015%20Paris&query_place_id=ChIJzQ3Gpj9w5kcRN2he0k2XebA",
+   "r": -2.46
   }
  ]
 }
