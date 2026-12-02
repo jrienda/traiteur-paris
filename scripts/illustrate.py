@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Ajoute l'illustration aquarelle d'un lieu (version dessinée de la façade).
+"""Illustrations aquarelle des façades (affichées à la place du cut).
 
+  python3 scripts/illustrate.py --pending          # lieux sans illustration
+  python3 scripts/illustrate.py --prompt N         # paramètres de génération (JSON)
   python3 scripts/illustrate.py ILLUSTRATION.png --id N [--dry-run]
 
-L'image d'entrée est une aquarelle en vignette sur papier blanc (générée à partir de
-photos/<id>/front.webp). Le papier extérieur devient transparent, les bords lavés
-restent en fondu ; les blancs intérieurs (enseignes, châssis) restent opaques.
-Écrit photos/<id>/illu.webp (1400 px max) + illuthumb.webp (420 px max)
-et le champ `illu` dans data/visits.json.
+--prompt donne exactement ce qu'il faut passer à generate_image (Opper) :
+modèle, image (front.webp sur GitHub, donc déjà poussée sur main), images de
+référence de style (scripts/style/), taille et prompt.
+
+L'image générée est une aquarelle en vignette sur papier blanc. Le papier extérieur
+devient transparent, les bords lavés restent en fondu ; les blancs intérieurs
+(enseignes, châssis) restent opaques. Écrit photos/<id>/illu.webp (1400 px max)
++ illuthumb.webp (420 px max) et le champ `illu` dans data/visits.json.
 """
 import argparse, json, sys
 from pathlib import Path
@@ -51,15 +56,70 @@ def save(img: Image.Image, path: Path, side: int):
     return im.size
 
 
+RAW = "https://raw.githubusercontent.com/jrienda/traiteur-paris/main/"
+MODEL = "openai/gpt-image-2.6-flare"
+STYLE = [RAW + "scripts/style/ref1.jpg", RAW + "scripts/style/ref2.jpg"]
+PROMPT = (
+    'Repaint the shopfront from the first image (the photo) in exactly the illustration style '
+    'of the reference images (our own watercolour shopfronts): fine grey pen outlines, delicate '
+    'transparent watercolour washes, muted slightly desaturated palette, soft shading, crisp '
+    'detailed shopfront that fades at the edges into a loose irregular vignette on white textured '
+    'watercolour paper, with a hint of the facade above and a small patch of paving below. Do not '
+    'copy anything else from the references (no other shop, sign or text).\n\n'
+    'Subject: the Paris caterer in the photo (listed as "{name}"), redrawn as a straight frontal '
+    'elevation (correct the perspective so verticals are vertical). Remove people, cars, bikes, '
+    'scooters, trees, bins, outdoor tables and chairs, and anything standing in front of the shop. '
+    'Keep every detail of the shopfront faithful to the photo: signs, awnings, colours, window and '
+    'door layout, window displays, lights. Reproduce all lettering and Chinese characters exactly as '
+    'in the photo, letter for letter; where text is too small to read, keep it small and indistinct '
+    'rather than inventing words.'
+)
+
+
+def gen_params(visit, places):
+    src = ROOT / (visit.get("cut") or visit["front"])
+    w, h = Image.open(src).size
+    if not visit.get("cut"):
+        w, h = 3, 2  # sans cut : la façade est presque toujours plus large que haute
+    r = w / h
+    size = "1536x1024" if r > 1.15 else ("1024x1536" if r < 0.87 else "1024x1024")
+    return {
+        "model": MODEL,
+        "image": RAW + visit["front"],
+        "reference_images": STYLE,
+        "size": size,
+        "quality": "high",
+        "prompt": PROMPT.format(name=places[visit["id"]]["name"]),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("src")
-    ap.add_argument("--id", type=int, required=True)
+    ap.add_argument("src", nargs="?")
+    ap.add_argument("--id", type=int)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--pending", action="store_true")
+    ap.add_argument("--prompt", type=int, metavar="N")
     a = ap.parse_args()
 
     vf = ROOT / "data/visits.json"
     data = json.loads(vf.read_text())
+    places = {p["id"]: p for p in json.loads((ROOT / "data/places.json").read_text())["places"]}
+
+    if a.pending:
+        todo = [v for v in data["visits"] if not v.get("illu")]
+        for v in todo:
+            print(v["id"], places[v["id"]]["name"], sep="\t")
+        print(f"{len(todo)} en attente", file=sys.stderr)
+        return
+    if a.prompt is not None:
+        visit = next((v for v in data["visits"] if v["id"] == a.prompt), None)
+        if not visit:
+            sys.exit(f"Aucune visite pour l'id {a.prompt}")
+        print(json.dumps(gen_params(visit, places), ensure_ascii=False, indent=1))
+        return
+    if not (a.src and a.id is not None):
+        ap.error("ILLUSTRATION.png et --id N sont requis")
     visit = next((v for v in data["visits"] if v["id"] == a.id), None)
     if not visit:
         sys.exit(f"Aucune visite pour l'id {a.id}")

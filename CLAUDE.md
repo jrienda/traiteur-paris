@@ -29,9 +29,30 @@ Javier envoie 1 ou 2 photos et dit « añade esto ».
      puis relancer add_photo.py. Si « No » : demander l'adresse.
    - Après chaque ajout, marquer aussi le lieu comme visité dans l'app de tramos (artifact a7a27ec2-…, doc data/users/<id>/progreso, champ done).
 3. Vérifie `data/visits.json`, commit (`Ajoute <nom>`), push sur `main` → Vercel publie seul (~1 min).
-4. Réponds en une ligne : nom, adresse, date, avec ou sans photo secrète.
+4. Génère l'illustration aquarelle (voir « Illustration aquarelle » ci-dessous) ; si c'est impossible, le lieu reste
+   « en attente » et s'affiche avec sa photo — ne bloque pas l'ajout pour ça.
+5. Réponds en une ligne : nom, adresse, date, avec ou sans photo secrète, aquarelle faite ou en attente.
 Pas de GPS (photo partagée depuis iPhone sans localisation) : utilise l'enseigne, et rappelle-lui « Options → Inclure la localisation ».
 HEIC : nécessite `pip install -r scripts/requirements.txt` (pillow-heif).
+
+## Illustration aquarelle (après chaque ajout)
+Chaque lieu s'affiche en aquarelle (`photos/<id>/illu.webp` + `illuthumb.webp`, champ `illu` dans visits.json),
+à la place du cut. Style fixé par `scripts/style/ref1.jpg` et `ref2.jpg` (nos propres aquarelles) ; prompt unique dans
+`scripts/illustrate.py`. Ne pas changer le style ni le prompt sans demande de Javier.
+1. La photo doit déjà être sur `main` (étape 3 ci-dessus) : le générateur la lit sur raw.githubusercontent.com.
+2. `python3 scripts/illustrate.py --prompt <id>` → passer ces paramètres tels quels à l'outil Opper `generate_image`
+   (connecteur « Opper Media » ; ~0,06 $ par image).
+3. Regarde le résultat à côté de la photo : enseigne identique lettre par lettre (même ses défauts réels : lettre tombée,
+   mot coupé), pas de façade inventée. Sinon relance une fois (`variant: 2`) ; si c'est encore faux, laisse en attente
+   et dis-le à Javier.
+4. `curl -sSfL -o /tmp/illu_<id>.png <url>` puis `python3 scripts/illustrate.py /tmp/illu_<id>.png --id <id>`
+   (papier → transparent, écrit les deux webp et `illu`). Commit (`Aquarelle <nom>`), push sur `main`.
+- Pas de connecteur Opper, ou téléchargement bloqué (api.opper.ai refusé : l'environnement cloud « traiteur-paris »
+  l'autorise, « Default » non) → ne pas insister : le lieu reste en attente, le dire à Javier en une phrase.
+- « genera las pendientes » → `python3 scripts/illustrate.py --pending` et refaire 2–4 pour chacun.
+- Javier renvoie une photo d'un lieu déjà illustré → add_photo.py remplace la visite (le champ `illu` disparaît) :
+  regénérer l'aquarelle.
+- `?photos` dans l'URL du site réaffiche les photos/cuts (comparaison, retour en arrière).
 
 ## Inbox (originaux avec GPS)
 Javier peut déposer les originaux dans `inbox/` (Safari → github.com → Add file → Upload files → Parcourir/Fichiers).
@@ -44,6 +65,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Fond uni couleur papier, sans texture (ni fibres ni taches) : seulement un grain fin monochrome (taille constante, suit le déplacement), au-dessus du trait. La feuille ne montre jamais de bord (zoom/pan bornés).
 - Encre brun-noir chaud, trait avec grain ; l'eau en bleu-gris aquarelle, avec grain aussi.
 - Seuls les lieux photographiés ont une carte ; les autres = points d'encre très discrets, non cliquables.
+- Façades en aquarelle (`illu`, voir plus haut) affichées à la place des cuts ; les cuts restent la base et le repli.
 - Façades détourées (`photos/<id>/cut.webp` + `cutthumb.webp`, champ `cut` dans visits.json) : contour précis tracé à la main, ombre intégrée à l'image ; pas de coin plié. Tous les lieux ont un `cut` ; `provisional: true` = recadrage provisoire (obstacle devant), à refaire quand Javier renvoie une photo (régénérer front + cut, retirer provisional).
 - Carte : papier blanc chaud, ombres en couches. Photos affichées telles quelles (aucun filtre, vignette ni grain). Ne pas écrire « polaroid » dans l'interface.
 - Coin supérieur droit plié **uniquement** si photo secrète. Clic sur le coin → rotation 3D, le dos montre la photo secrète, **sans légende**, coin plié côté gauche.
