@@ -3425,6 +3425,17 @@
    "lng": 2.3007051,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Shun%20Xin%2C%206%20Rue%20d%27Alleray%2C%2075015%20Paris&query_place_id=ChIJzQ3Gpj9w5kcRN2he0k2XebA",
    "r": -2.46
+  },
+  {
+   "id": 312,
+   "label": "242b",
+   "name": "Traiteur Pan Fu",
+   "address": "23 Rue Desaix, 75015 Paris",
+   "arr": "15e",
+   "lat": 48.8527817,
+   "lng": 2.2932821,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Traiteur%20Pan%20Fu%2C%2023%20Rue%20Desaix%2C%2075015%20Paris&query_place_id=ChIJcWrRAhxw5kcRztxhVWtxa38",
+   "r": 1.12
   }
  ]
 }
