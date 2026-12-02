@@ -52,11 +52,13 @@ Chaque lieu s'affiche en aquarelle (`photos/<id>/illu.webp` + `illuthumb.webp`, 
 - « genera las pendientes » → `python3 scripts/illustrate.py --pending` et refaire 2–4 pour chacun.
 - Javier renvoie une photo d'un lieu déjà illustré → add_photo.py remplace la visite (le champ `illu` disparaît) :
   regénérer l'aquarelle.
-- **Interrupteur** : `"style"` dans `data/visits.json` = `"aquarelle"` ou `"photos"`.
+- **Switch dans le site** (en haut à droite, « Aquarelle | Photos ») : chaque visiteur bascule lui-même ; son choix est
+  gardé dans son navigateur (localStorage `facades`).
+- **Mode par défaut** : `"style"` dans `data/visits.json` = `"aquarelle"` ou `"photos"` (ce que voit un nouveau visiteur).
   « vuelve a las fotos » → `"photos"` ; « vuelve a las acuarelas » → `"aquarelle"` ; commit + push sur `main`, c'est tout
   (rien n'est supprimé, les deux versions restent dans le dépôt). Continuer à générer les aquarelles des nouveaux lieux
   même en mode photos.
-- Aperçu sans rien changer : `?photos` ou `?aquarelle` dans l'URL du site.
+- `?photos` ou `?aquarelle` dans l'URL forcent un mode (priorité sur le choix enregistré).
 - Version exacte d'avant les aquarelles : branche git `version-fotos` (= main juste avant les aquarelles) (seulement si Javier demande de revenir à ce code-là).
 
 ## Inbox (originaux avec GPS)
@@ -78,7 +80,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
 - Pas de noms sous les façades (légendes masquées).
 - Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
-- Pas de boutons de contrôle visibles. Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
+- Pas de boutons de contrôle visibles, sauf le switch Aquarelle | Photos (en haut à droite, masqué quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
 Servir en local : `python3 -m http.server` (le fetch ne marche pas en file://). `?demo` affiche des cartes d'exemple si `visits.json` est vide.

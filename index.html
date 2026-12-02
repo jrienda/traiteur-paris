@@ -59,7 +59,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 .zc{display:none!important;right:max(14px,2.4vw);bottom:max(18px,3vh);display:flex;flex-direction:column;gap:8px}
 .zc button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(246,243,237,.88);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:400 20px "Cormorant Garamond",Georgia,serif;transition:border-color .2s}
 .zc button:hover{border-color:rgba(42,40,38,.4)}
-.hint{left:50%;top:max(16px,2.4vh);transform:translateX(-50%);font-size:12px;color:var(--soft);background:rgba(246,243,237,.85);padding:6px 12px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.sw{right:max(14px,2.4vw);top:max(14px,2.4vh);display:flex;padding:3px;border-radius:999px;background:rgba(246,243,237,.86);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s}
+.sw button{font:500 10px/1 Syne,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.sw button:hover{color:var(--ink)}
+.sw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#app.focused .sw{opacity:0;pointer-events:none}
 #focus{position:absolute;inset:0;z-index:15;pointer-events:none}
 .fc .zm{position:absolute;left:0;top:0;width:112px;height:134px}
 #scrim{position:absolute;inset:0;pointer-events:none;background:rgba(250,248,244,0);-webkit-backdrop-filter:blur(0px) saturate(1);backdrop-filter:blur(0px) saturate(1);transition:background .6s cubic-bezier(.2,.7,.2,1),backdrop-filter .6s cubic-bezier(.2,.7,.2,1),-webkit-backdrop-filter .6s cubic-bezier(.2,.7,.2,1)}
@@ -107,7 +111,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 <div id="world"></div>
 <div class="ui title"><h1>Les traiteurs chinois</h1><h2>nourrissant <b id="cnt">0</b> histoires</h2></div>
 <div class="ui zc"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Tout Paris"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="zrand" aria-label="Un polaroid au hasard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
-<div class="ui hint" id="hint">Pincez pour explorer</div>
+<div class="ui sw" role="group" aria-label="Affichage des façades"><button type="button" data-m="aquarelle">Aquarelle</button><button type="button" data-m="photos">Photos</button></div>
 <div id="focus" aria-live="polite"><div id="scrim"></div></div>
 </div>
 <script>(async()=>{
@@ -118,7 +122,8 @@ const L={W:G.W,H:G.H,PX:G.PX,ox:G.ox,oy:G.oy,items:PL.places.map(p=>{const q=prj
 const W=L.W,H=L.H,PX=L.PX,OX=L.ox,OY=L.oy,I=L.items;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const Q=new URLSearchParams(location.search);const PHOTOS=Q.has('photos')||(V.style==='photos'&&!Q.has('aquarelle'));const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null});
+const Q=new URLSearchParams(location.search);let saved=null;try{saved=localStorage.getItem('facades')}catch(e){}
+let MODE=Q.has('photos')?'photos':Q.has('aquarelle')?'aquarelle':(saved==='photos'||saved==='aquarelle')?saved:(V.style==='photos'?'photos':'aquarelle');const PHOTOS=MODE==='photos';const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null,illu:v.illu||null,cut0:v.cut||null});
 if(!dev.size&&new URLSearchParams(location.search).has('demo'))(PL.demo||[]).forEach((id,k)=>dev.set(id,{demo:true,date:new Date(2026,9,2+k*3)}));
 const byId=new Map(I.map(i=>[i.id,i]));
 function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}
@@ -219,7 +224,7 @@ function sheetClamp(){const r=app.getBoundingClientRect();if(!r.width)return;con
 function apply(){sheetClamp();const l=s<fitS*2.2?0:s<0.5?1:2;if(l!==lod){lod=l;world.className='lod'+l;app.classList.toggle('zoomed',l>0)}req()}
 function fit(){const r=app.getBoundingClientRect();fitS=Math.min(r.width/W,r.height/H)*1.02;s=fitS;tx=(r.width-W*s)/2;ty=(r.height-H*s)/2;apply()}
 const clampS=v=>Math.max(fitS*.85,Math.min(2,v));
-let hinted=false;const hide=()=>{if(!hinted&&lod>0){hinted=true;$('hint').style.opacity=0}};
+const hide=()=>{};
 function zoomAt(f,cx,cy){const r=app.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}else{cx-=r.left;cy-=r.top}const ns=clampS(s*f);tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;apply();hide()}
 const P=new Map();let pinch=null,drag=null,moved=false,last=0,downT=null;
 app.addEventListener('pointerdown',e=>{if(e.target.closest('.ui,.fc'))return;if(F){closeF();return}app.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;downT=e.target;
@@ -266,6 +271,14 @@ window.addEventListener('resize',()=>{if(F&&!busy){F.fc.style.transform=endT()}}
 window.addEventListener('resize',()=>{size();dirty=true;const r=app.getBoundingClientRect(),old=fitS;fitS=Math.min(r.width/W,r.height/H)*1.02;if(s<=old*1.01)fit();else req()});
 size();fit();
 {const r=app.getBoundingClientRect();if(r.height>r.width*1.2){const ns=Math.min(fitS*2.05,r.height/H*.95);s=ns;tx=r.width/2-W/2*s;ty=r.height/2-H*.48*s;apply()}}
+const swb=[...document.querySelectorAll('.sw button')],swEl=document.querySelector('.sw');
+function setMode(m,save){MODE=m;swb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  for(const [id,d] of dev){if(!d.cut0)continue;const c=(m==='aquarelle'&&d.illu)||d.cut0;if(c===d.cut)continue;d.cut=c;
+    const im=document.querySelector(`#world .pol.cut[data-id="${id}"] .cutimg`);if(im)im.src=c.replace(/\.webp$/,'thumb.webp')}
+  if(save)try{localStorage.setItem('facades',m)}catch(e){}}
+swb.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setMode(b.dataset.m,true)}));
+['pointerdown','mousedown','touchstart','wheel'].forEach(t=>swEl.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+setMode(MODE,false);
 })()</script>
 </body>
 </html>
