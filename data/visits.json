@@ -369,7 +369,8 @@
    "date": "2026-11-30",
    "front": "photos/217/front.webp",
    "back": "photos/217/back.webp",
-   "cut": "photos/217/cut.webp"
+   "cut": "photos/217/cut.webp",
+   "illu": "photos/217/illu.webp"
   },
   {
    "id": 309,
@@ -495,7 +496,8 @@
    "date": "2026-12-02",
    "front": "photos/246/front.webp",
    "cut": "photos/246/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/246/illu.webp"
   },
   {
    "id": 248,
