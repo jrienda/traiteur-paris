@@ -118,7 +118,7 @@ const L={W:G.W,H:G.H,PX:G.PX,ox:G.ox,oy:G.oy,items:PL.places.map(p=>{const q=prj
 const W=L.W,H=L.H,PX=L.PX,OX=L.ox,OY=L.oy,I=L.items;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PHOTOS=new URLSearchParams(location.search).has('photos');const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null});
+const Q=new URLSearchParams(location.search);const PHOTOS=Q.has('photos')||(V.style==='photos'&&!Q.has('aquarelle'));const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null});
 if(!dev.size&&new URLSearchParams(location.search).has('demo'))(PL.demo||[]).forEach((id,k)=>dev.set(id,{demo:true,date:new Date(2026,9,2+k*3)}));
 const byId=new Map(I.map(i=>[i.id,i]));
 function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}

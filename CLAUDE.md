@@ -52,7 +52,12 @@ Chaque lieu s'affiche en aquarelle (`photos/<id>/illu.webp` + `illuthumb.webp`, 
 - « genera las pendientes » → `python3 scripts/illustrate.py --pending` et refaire 2–4 pour chacun.
 - Javier renvoie une photo d'un lieu déjà illustré → add_photo.py remplace la visite (le champ `illu` disparaît) :
   regénérer l'aquarelle.
-- `?photos` dans l'URL du site réaffiche les photos/cuts (comparaison, retour en arrière).
+- **Interrupteur** : `"style"` dans `data/visits.json` = `"aquarelle"` ou `"photos"`.
+  « vuelve a las fotos » → `"photos"` ; « vuelve a las acuarelas » → `"aquarelle"` ; commit + push sur `main`, c'est tout
+  (rien n'est supprimé, les deux versions restent dans le dépôt). Continuer à générer les aquarelles des nouveaux lieux
+  même en mode photos.
+- Aperçu sans rien changer : `?photos` ou `?aquarelle` dans l'URL du site.
+- Version exacte d'avant les aquarelles : tag git `version-fotos` (seulement si Javier demande de revenir à ce code-là).
 
 ## Inbox (originaux avec GPS)
 Javier peut déposer les originaux dans `inbox/` (Safari → github.com → Add file → Upload files → Parcourir/Fichiers).

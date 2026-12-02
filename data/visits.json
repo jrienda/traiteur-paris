@@ -1,5 +1,7 @@
 {
  "_doc": "Visites photographiées. front = photo principale, back = photo secrète (optionnelle). date = AAAA-MM-JJ.",
+ "_style": "style = « aquarelle » (illustrations illu) ou « photos » (photos/cuts d'origine). Les deux restent toujours dans le dépôt.",
+ "style": "aquarelle",
  "visits": [
   {
    "id": 69,
