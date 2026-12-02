@@ -57,7 +57,7 @@ Chaque lieu s'affiche en aquarelle (`photos/<id>/illu.webp` + `illuthumb.webp`, 
   (rien n'est supprimé, les deux versions restent dans le dépôt). Continuer à générer les aquarelles des nouveaux lieux
   même en mode photos.
 - Aperçu sans rien changer : `?photos` ou `?aquarelle` dans l'URL du site.
-- Version exacte d'avant les aquarelles : tag git `version-fotos` (seulement si Javier demande de revenir à ce code-là).
+- Version exacte d'avant les aquarelles : branche git `version-fotos` (= main juste avant les aquarelles) (seulement si Javier demande de revenir à ce code-là).
 
 ## Inbox (originaux avec GPS)
 Javier peut déposer les originaux dans `inbox/` (Safari → github.com → Add file → Upload files → Parcourir/Fichiers).
