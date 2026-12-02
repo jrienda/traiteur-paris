@@ -11,10 +11,10 @@ référence de style (scripts/style/), taille et prompt.
 
 L'image générée est une aquarelle en vignette sur papier blanc. Le papier extérieur
 devient transparent, les bords lavés restent en fondu ; les blancs intérieurs
-(enseignes, châssis) restent opaques. Écrit photos/<id>/illu.webp (1400 px max)
-+ illuthumb.webp (420 px max) et le champ `illu` dans data/visits.json.
+(enseignes, châssis) restent opaques. Écrit photos/<id>/illu-<hash>.webp (1400 px max)
++ illu-<hash>thumb.webp (420 px max) — nom versionné à cause du cache d'un an sur /photos — et le champ `illu` dans data/visits.json.
 """
-import argparse, json, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 
 import numpy as np
@@ -130,11 +130,16 @@ def main():
         img.save(f"/tmp/illu_{a.id}.png")
         print(f"dry-run : /tmp/illu_{a.id}.png {img.size}")
         return
-    s1 = save(img, d / "illu.webp", 1400)
-    s2 = save(img, d / "illuthumb.webp", 420)
-    visit["illu"] = f"photos/{a.id}/illu.webp"
+    # nom versionné : /photos est servi avec un cache d'un an (vercel.json), une
+    # aquarelle regénérée doit donc changer de nom, sinon les visiteurs gardent l'ancienne
+    name = "illu-" + hashlib.sha1(img.tobytes()).hexdigest()[:8]
+    for old in d.glob("illu*.webp"):
+        old.unlink()
+    s1 = save(img, d / f"{name}.webp", 1400)
+    s2 = save(img, d / f"{name}thumb.webp", 420)
+    visit["illu"] = f"photos/{a.id}/{name}.webp"
     vf.write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    print(f"{a.id}: illu.webp {s1}, illuthumb.webp {s2}")
+    print(f"{a.id}: {name}.webp {s1}, {name}thumb.webp {s2}")
 
 
 if __name__ == "__main__":

@@ -36,7 +36,8 @@ Pas de GPS (photo partagée depuis iPhone sans localisation) : utilise l'enseign
 HEIC : nécessite `pip install -r scripts/requirements.txt` (pillow-heif).
 
 ## Illustration aquarelle (après chaque ajout)
-Chaque lieu s'affiche en aquarelle (`photos/<id>/illu.webp` + `illuthumb.webp`, champ `illu` dans visits.json),
+Chaque lieu s'affiche en aquarelle (`photos/<id>/illu*.webp` + `…thumb.webp`, chemin dans le champ `illu` de visits.json ;
+nom versionné `illu-<hash>` car /photos est en cache un an : ne jamais réécrire un fichier existant sous le même nom),
 à la place du cut. Style fixé par `scripts/style/ref1.jpg` et `ref2.jpg` (nos propres aquarelles) ; prompt unique dans
 `scripts/illustrate.py`. Ne pas changer le style ni le prompt sans demande de Javier.
 1. La photo doit déjà être sur `main` (étape 3 ci-dessus) : le générateur la lit sur raw.githubusercontent.com.
