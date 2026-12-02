@@ -53,7 +53,7 @@ nom versionné `illu-<hash>` car /photos est en cache un an : ne jamais réécri
 - « genera las pendientes » → `python3 scripts/illustrate.py --pending` et refaire 2–4 pour chacun.
 - Javier renvoie une photo d'un lieu déjà illustré → add_photo.py remplace la visite (le champ `illu` disparaît) :
   regénérer l'aquarelle.
-- **Switch dans le site** (en haut à droite, « Aquarelle | Photos ») : chaque visiteur bascule lui-même ; son choix est
+- **Switch dans le site** (en haut à droite, « Illustration | Photos ») : chaque visiteur bascule lui-même ; son choix est
   gardé dans son navigateur (localStorage `facades`).
 - **Mode par défaut** : `"style"` dans `data/visits.json` = `"aquarelle"` ou `"photos"` (ce que voit un nouveau visiteur).
   « vuelve a las fotos » → `"photos"` ; « vuelve a las acuarelas » → `"aquarelle"` ; commit + push sur `main`, c'est tout
@@ -81,7 +81,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
 - Pas de noms sous les façades (légendes masquées).
 - Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
-- Pas de boutons de contrôle visibles, sauf le switch Aquarelle | Photos (en haut à droite, masqué quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
+- Pas de boutons de contrôle visibles, sauf le switch Illustration | Photos (en haut à droite, masqué quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
 Servir en local : `python3 -m http.server` (le fetch ne marche pas en file://). `?demo` affiche des cartes d'exemple si `visits.json` est vide.
