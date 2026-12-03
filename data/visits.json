@@ -133,7 +133,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/26/toldo-0c081de1.mp4",
+     "src": "photos/26/toldo-e24be81a.mp4",
      "x": 0.3607142857142857,
      "y": 0.3582554517133956,
      "w": 0.3142857142857143,
@@ -172,7 +172,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/49/plantes-945ef4d3.mp4",
+     "src": "photos/49/plantes-44d96143.mp4",
      "x": 0.5607142857142857,
      "y": 0.6151419558359621,
      "w": 0.11785714285714285,
@@ -238,7 +238,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/57/plantes-40e727ff.mp4",
+     "src": "photos/57/plantes-7d9e3437.mp4",
      "x": 0.6461780929866037,
      "y": 0.5572139303482587,
      "w": 0.24428684003152087,
@@ -281,7 +281,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/60/toldo-18d0b3eb.mp4",
+     "src": "photos/60/toldo-c9b6c769.mp4",
      "x": 0.04179728317659352,
      "y": 0.25863770977295164,
      "w": 0.9508881922675027,
@@ -309,7 +309,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/62/lanterne0-dbbe72e4.mp4",
+     "src": "photos/62/lanterne0-9c55d9f6.mp4",
      "x": 0.45285714285714285,
      "y": 0.49415515409139216,
      "w": 0.06428571428571428,
@@ -318,7 +318,7 @@
     },
     {
      "fx": "clip",
-     "src": "photos/62/lanterne1-37b96bfe.mp4",
+     "src": "photos/62/lanterne1-db6e69c9.mp4",
      "x": 0.59,
      "y": 0.4962805526036132,
      "w": 0.06428571428571428,
@@ -478,7 +478,7 @@
    "glow": [
     {
      "fx": "clip",
-     "src": "photos/211/lanterne0-a70a4a5c.mp4",
+     "src": "photos/211/lanterne0-eb25e9e5.mp4",
      "x": 0.4471428571428571,
      "y": 0.44490216271884653,
      "w": 0.08571428571428572,
@@ -487,7 +487,7 @@
     },
     {
      "fx": "clip",
-     "src": "photos/211/lanterne1-5a39df60.mp4",
+     "src": "photos/211/lanterne1-85e9229d.mp4",
      "x": 0.6071428571428571,
      "y": 0.44490216271884653,
      "w": 0.08571428571428572,
@@ -740,11 +740,12 @@
    "glow": [
     {
      "fx": "lamp",
-     "src": "photos/91/glow-lamp0-070b453d.webp"
+     "src": "photos/91/glow-lamp0-070b453d.webp",
+     "g": 0
     },
     {
      "fx": "clip",
-     "src": "photos/91/cola-9d6093d7.mp4",
+     "src": "photos/91/cola-58108e78.mp4",
      "x": 0.6271576524741082,
      "y": 0.7562189054726368,
      "w": 0.17261219792865362,

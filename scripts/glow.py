@@ -51,13 +51,13 @@ SPOTS = {
 # Petits clips vidéo (générés avec Opper à partir d'un recadrage de l'aquarelle, première
 # image = dernière pour boucler) posés sur la zone (x, y, w, h) de l'illu, bords fondus.
 CLIPS = {
-    91: [{"src": "photos/91/cola-9d6093d7.mp4", "box": (545, 760, 150, 120)}],  # le chat remue la queue
-    26: [{"src": "photos/26/toldo-0c081de1.mp4", "box": (505, 345, 440, 140)}],  # Traiteur de la Gare : le toldo ondule
-    60: [{"src": "photos/60/toldo-18d0b3eb.mp4", "box": (40, 262, 910, 290)}],  # Traiteur Chinois : le toldo et son rabat
-    57: [{"src": "photos/57/plantes-40e727ff.mp4", "box": (820, 560, 310, 190)}],  # Aux Délices de Gambetta : les plantes de la vitrine
-    49: [{"src": "photos/49/plantes-945ef4d3.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
-    62: [{"src": "photos/62/lanterne0-dbbe72e4.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-37b96bfe.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent
-    211: [{"src": "photos/211/lanterne0-a70a4a5c.mp4", "box": (626, 432, 120, 130)}, {"src": "photos/211/lanterne1-5a39df60.mp4", "box": (850, 432, 120, 130)}],  # Délices d'Asie : les deux lanternes se balancent
+    91: [{"src": "photos/91/cola-58108e78.mp4", "box": (545, 760, 150, 120)}],  # le chat remue la queue
+    26: [{"src": "photos/26/toldo-e24be81a.mp4", "box": (505, 345, 440, 140)}],  # Traiteur de la Gare : le toldo ondule
+    60: [{"src": "photos/60/toldo-c9b6c769.mp4", "box": (40, 262, 910, 290)}],  # Traiteur Chinois : le toldo et son rabat
+    57: [{"src": "photos/57/plantes-7d9e3437.mp4", "box": (820, 560, 310, 190)}],  # Aux Délices de Gambetta : les plantes de la vitrine
+    49: [{"src": "photos/49/plantes-44d96143.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
+    62: [{"src": "photos/62/lanterne0-9c55d9f6.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-db6e69c9.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent
+    211: [{"src": "photos/211/lanterne0-eb25e9e5.mp4", "box": (626, 432, 120, 130)}, {"src": "photos/211/lanterne1-85e9229d.mp4", "box": (850, 432, 120, 130)}],  # Délices d'Asie : les deux lanternes se balancent
 }
 
 
