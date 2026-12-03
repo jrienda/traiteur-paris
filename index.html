@@ -88,6 +88,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 /* test: storefront cut-outs instead of photo cards */
 #world .pol.cut{box-shadow:none;filter:none;background:none}
 #world .pol.cut:after{display:none}
+.fc .cutv video.clip{position:absolute;pointer-events:none;object-fit:fill;opacity:0;transition:opacity .6s .7s;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+#app.focused .fc.up .cutv video.clip{opacity:1}
+@media(prefers-reduced-motion:reduce){.fc .cutv video.clip{display:none}}
+.fc .cutv img.glow{mix-blend-mode:screen;background:none!important;opacity:0;animation:glowin .9s .45s ease-out forwards}
+.fc .cutv img.glow.neon{animation:glowin .5s .5s steps(3,jump-end) forwards,neon var(--gt) calc(var(--gd) - 3s) linear infinite}
+.fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s 1.7s ease-in-out infinite alternate}
+@keyframes glowin{to{opacity:1}}
+@keyframes neon{0%,84%,86.5%,88%,93.5%,100%{opacity:1}85%{opacity:.25}87.2%{opacity:.45}90%,92%{opacity:.08}}
+@keyframes lamp{0%{opacity:1}100%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}}
 .pol.cut .cutimg,.fc .cutv img{position:absolute;left:-22px;width:156px;top:0;height:118px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 .pol.cut .cap,.fc .cutv .cap{position:absolute;left:-22px;width:156px;bottom:0;height:16px;padding:0;overflow:visible}
 .fc .side.cutv{filter:none;background:none}
@@ -123,7 +133,7 @@ const W=L.W,H=L.H,PX=L.PX,OX=L.ox,OY=L.oy,I=L.items;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=new URLSearchParams(location.search);let saved=null;try{saved=localStorage.getItem('facades')}catch(e){}
-let MODE=Q.has('photos')?'photos':Q.has('aquarelle')?'aquarelle':(saved==='photos'||saved==='aquarelle')?saved:(V.style==='photos'?'photos':'aquarelle');const PHOTOS=MODE==='photos';const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null,illu:v.illu||null,cut0:v.cut||null});
+let MODE=Q.has('photos')?'photos':Q.has('aquarelle')?'aquarelle':(saved==='photos'||saved==='aquarelle')?saved:(V.style==='photos'?'photos':'aquarelle');const PHOTOS=MODE==='photos';const dev=new Map();for(const v of (V.visits||[]))dev.set(v.id,{date:v.date?new Date(v.date):null,url:v.front,back:v.back||null,cut:(!PHOTOS&&v.illu)||v.cut||null,illu:v.illu||null,glow:v.glow||null,cut0:v.cut||null});
 if(!dev.size&&new URLSearchParams(location.search).has('demo'))(PL.demo||[]).forEach((id,k)=>dev.set(id,{demo:true,date:new Date(2026,9,2+k*3)}));
 const byId=new Map(I.map(i=>[i.id,i]));
 function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}
@@ -254,10 +264,12 @@ function sideHTML(cls,ph,cap,capc,lbl){return `<div class="side ${cls}"><div cla
 let FK=1;const endK=()=>{const r=app.getBoundingClientRect();return Math.min(r.width*.74/112,r.height*.66/134,3.6)};
 function startT(it){const k=cardK(),c=cc(it,k),o=phOff(it.id),q=spOff(it.id);return `translate(${(c.x+q.x)*s+tx-56*FK+o.x}px,${(c.y+q.y)*s+ty-67*FK+o.y}px) rotate(${it.r+o.r}deg) scale(${s*k/FK})`}
 function endT(){const r=app.getBoundingClientRect();const k=endK();return `translate(${r.width/2-56*FK}px,${r.height/2-67*FK-r.height*.02}px) rotate(-1.4deg) scale(${k/FK})`}
+function clipHTML(g){const dw=Math.min(156,134*g.ar),dh=dw/g.ar,ox=-22+(156-dw)/2,oy=134-dh;
+  return `<video class="clip" muted loop playsinline autoplay preload="auto" style="left:${(ox+g.x*dw).toFixed(2)}px;top:${(oy+g.y*dh).toFixed(2)}px;width:${(g.w*dw).toFixed(2)}px;height:${(g.h*dh).toFixed(2)}px"><source src="${g.src}" type="video/mp4"><source src="${g.src.replace(/\.mp4$/,'.webm')}" type="video/webm"></video>`}
 function open(id){if(busy||F)return;const it=byId.get(id),d=dev.get(id),src=document.querySelector(`.pol[data-id="${id}"]`);if(!src)return;busy=true;
   const fc=document.createElement('div');const cut=d&&d.cut;const two=!cut&&!!(d&&(d.back||d.demo));fc.className='fc'+(two?' two':'');fc.setAttribute('role','dialog');fc.setAttribute('aria-label',it.n);
   FK=endK();fc.style.width=112*FK+'px';fc.style.height=134*FK+'px';fc.style.transformOrigin=`${56*FK}px ${67*FK}px`;
-  fc.innerHTML=cut?`<div class="zm" style="zoom:${FK}"><div class="fl"><div class="side front cutv"><img src="${d.cut}" alt="" decoding="async" style="background:url(${d.cut.replace(/\.webp$/,'thumb.webp')}) 50% 100%/contain no-repeat"><div class="cap${capCls(it.n)}">${esc(it.n)}</div></div></div></div>`:`<div class="zm" style="zoom:${FK}"><div class="fl">${sideHTML('front',photo(it,1),esc(it.n),capCls(it.n),'Retourner la photo')}${two?sideHTML('back',back(it),'','','Revenir à la photo principale'):''}</div></div>`;fitCaps(fc);
+  fc.innerHTML=cut?`<div class="zm" style="zoom:${FK}"><div class="fl"><div class="side front cutv"><img src="${d.cut}" alt="" decoding="async" style="background:url(${d.cut.replace(/\.webp$/,'thumb.webp')}) 50% 100%/contain no-repeat">${(d.glow&&d.cut===d.illu)?d.glow.map((g,k)=>g.fx==='clip'?clipHTML(g):`<img class="glow ${g.fx}" style="--gd:${(k*2.7+.4).toFixed(1)}s;--gt:${(7+k*4.3).toFixed(1)}s" src="${g.src}" alt="">`).join(''):''}<div class="cap${capCls(it.n)}">${esc(it.n)}</div></div></div></div>`:`<div class="zm" style="zoom:${FK}"><div class="fl">${sideHTML('front',photo(it,1),esc(it.n),capCls(it.n),'Retourner la photo')}${two?sideHTML('back',back(it),'','','Revenir à la photo principale'):''}</div></div>`;fitCaps(fc);
   fc.style.transform=startT(it);$('focus').appendChild(fc);src.style.visibility='hidden';
   F={id,fc,src,it};app.classList.add('focused');
   requestAnimationFrame(()=>{fc.classList.add('up');scrim.classList.remove('out');scrim.classList.add('on');const a=fc.animate([{transform:startT(it)},{transform:endT()}],{duration:620,easing:'cubic-bezier(.2,.75,.15,1)',fill:'forwards'});a.onfinish=()=>{fc.style.transform=endT();a.cancel();busy=false;fc.querySelector('.front .corner')?.focus({preventScroll:true})}});
