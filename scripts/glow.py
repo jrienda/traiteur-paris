@@ -3,8 +3,9 @@
 (`photos/<id>/glow-<fx>-<hash>.webp`, même taille que `illu`), animés par le site
 seulement dans la carte ouverte.
 
-  neon  : lettres de néon rouges (repérées par la couleur dans des zones données)
-          + halo ; le site les fait grésiller de temps en temps.
+  neon  : halo autour des lettres de néon (repérées par la couleur dans des zones
+          données), jamais sur les lettres ; + calque `fail` : une lettre qui s'éteint
+          un instant (multiply), au même rythme que le halo qui grésille.
   lamp  : halo chaud autour de lampes (centres et rayons donnés) ; respiration lente.
   spot  : focos sous un auvent qui éclairent le rótulo vers le bas ; respiration lente.
 
@@ -22,21 +23,21 @@ VISITS = ROOT / "data/visits.json"
 # Coordonnées en pixels de l'image illu (largeur 1400 max).
 SPOTS = {
     99: [  # Gourmet Royal : néon du haut et « TRAITEUR » grésillent séparément
-        ("neon", {"boxes": [(235, 280, 1105, 342)]}),
-        ("neon", {"boxes": [(495, 415, 880, 472)]}),
+        ("neon", {"boxes": [(235, 280, 1105, 342)], "fail": (920, 280, 965, 342)}),
+        ("neon", {"boxes": [(495, 415, 880, 472)], "fail": (748, 415, 782, 472)}),
     ],
     102: [  # Panda Fast Food : néon en arc dans la vitrine
-        ("neon", {"boxes": [(915, 535, 1175, 625)]}),
+        ("neon", {"boxes": [(915, 535, 1175, 625)], "fail": (1103, 545, 1127, 585)}),
     ],
     91: [  # Cathay House : deux suspensions du présentoir
         ("lamp", {"lamps": [(583, 517, 26), (505, 527, 22)]}),
     ],
     206: [  # Thé Vert : néon vert en écriture
-        ("neon", {"boxes": [(612, 278, 918, 358)], "color": "green", "gain": 0.6}),
+        ("neon", {"boxes": [(612, 278, 918, 358)], "color": "green", "gain": 0.6, "fail": (888, 290, 912, 350)}),
     ],
     187: [  # Royal Seng : « RESTAURANT RAPIDE » et les caractères verticaux, chacun son rythme
-        ("neon", {"boxes": [(768, 528, 1002, 597)], "k": 1.35, "gain": 0.7}),
-        ("neon", {"boxes": [(503, 538, 572, 762)], "k": 1.35, "gain": 0.7}),
+        ("neon", {"boxes": [(768, 528, 1002, 597)], "k": 1.35, "gain": 0.7, "fail": (918, 563, 942, 597)}),
+        ("neon", {"boxes": [(503, 538, 572, 762)], "k": 1.35, "gain": 0.7, "fail": (503, 650, 572, 700)}),
     ],
     188: [  # Chez Line : trois suspensions, puis la guirlande d'ampoules sous le store
         ("lamp", {"lamps": [(330, 540, 22), (442, 540, 22), (452, 566, 12)], "gain": 1.3}),
@@ -61,26 +62,50 @@ NEON = {  # teinte du halo, cœur du tube
 }
 
 
-def neon(rgba, boxes, color="red", k=1.55, gain=1.0):
+def neon_mask(rgba, boxes, color="red", k=1.55):
     rgb = rgba[..., :3].astype(float)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     if color == "green":
-        red = (g > 165) & (g > r + 22) & (g > b + 12)
+        m = (g > 165) & (g > r + 22) & (g > b + 12)
     else:
-        red = (r > 120) & (r > g * k) & (r > b * 1.45)
-    zone = np.zeros(red.shape, bool)
+        m = (r > 120) & (r > g * k) & (r > b * 1.45)
+    zone = np.zeros(m.shape, bool)
     for x0, y0, x1, y1 in boxes:
         zone[y0:y1, x0:x1] = True
-    m = Image.fromarray(((red & zone) * 255).astype(np.uint8))
-    core = np.asarray(m.filter(ImageFilter.GaussianBlur(0.6)), float) / 255
-    halo = np.asarray(m.filter(ImageFilter.GaussianBlur(7)), float) / 255
-    halo = np.clip(halo * 1.6, 0, 1)
-    col = np.zeros(rgb.shape)
+    return m & zone
+
+
+def blur(m, r):
+    return np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8))
+                      .filter(ImageFilter.GaussianBlur(r)), float) / 255
+
+
+def neon(rgba, boxes, color="red", k=1.55, gain=1.0, fail=None):
+    """Halo seul, découpé autour des lettres : la lettre reste l'aquarelle."""
+    m = neon_mask(rgba, boxes, color, k)
+    grown = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    keep = 1 - blur(np.asarray(grown, float) / 255, 1.5)
+    halo = np.clip(blur(m, 8) * 1.8, 0, 1)
+    col = np.zeros(rgba.shape[:2] + (3,))
     col[:] = NEON[color][0]
-    hot = np.array(NEON[color][1], float)             # cœur du tube, plus clair
-    col = col * (1 - core[..., None]) + hot * core[..., None]
-    a = np.clip((core * 0.55 + halo * 0.32) * gain, 0, 1)
-    return col, a
+    return col, np.clip(halo * keep * 0.5 * gain, 0, 1)
+
+
+def fail(rgba, boxes, color="red", k=1.55, gain=1.0, fail=None):
+    """Un bout de tube qui s'éteint un instant (calque en multiply) : seulement le cœur
+    des lettres dans la zone `fail` (x0, y0, x1, y1), pour ne pas salir le fond."""
+    rgb = rgba[..., :3].astype(float)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    if color == "green":
+        m = (g > 180) & (g > r + 30) & (g > b + 20)
+    else:
+        m = (r > 150) & (r > g * (k + 0.3)) & (r > b * 1.6)
+    zone = np.zeros(m.shape, bool)
+    x0, y0, x1, y1 = fail
+    zone[y0:y1, x0:x1] = True
+    col = np.zeros(rgba.shape[:2] + (3,))
+    col[:] = (165, 140, 135) if color == "red" else (150, 160, 150)   # tube éteint, plus terne
+    return col, blur(m & zone, 0.7)
 
 
 def lamp(rgba, lamps, gain=1.0):
@@ -118,7 +143,7 @@ def spot(rgba, spots, reach=70):
     return col, a
 
 
-FX = {"neon": neon, "lamp": lamp, "spot": spot}
+FX = {"neon": neon, "fail": fail, "lamp": lamp, "spot": spot}
 
 
 def main():
@@ -132,14 +157,19 @@ def main():
         for old in src.parent.glob("glow-*.webp"):
             old.unlink()
         out = []
-        for k, (fx, cfg) in enumerate(SPOTS[v["id"]]):
+        layers = []
+        for g, (fx, cfg) in enumerate(SPOTS[v["id"]]):
+            layers.append((g, fx, cfg))
+            if fx == "neon" and cfg.get("fail"):
+                layers.append((g, "fail", cfg))       # même rythme que son halo
+        for k, (g, fx, cfg) in enumerate(layers):
             col, a = FX[fx](rgba, **cfg)
             a = a * (rgba[..., 3] / 255)
             im = Image.fromarray(np.dstack([col, a * 255]).astype(np.uint8), "RGBA")
             buf = io.BytesIO(); im.save(buf, "WEBP", quality=85)
             name = f"glow-{fx}{k}-{hashlib.sha1(buf.getvalue()).hexdigest()[:8]}.webp"
             (src.parent / name).write_bytes(buf.getvalue())
-            out.append({"fx": fx, "src": f"photos/{v['id']}/{name}"})
+            out.append({"fx": fx, "src": f"photos/{v['id']}/{name}", "g": g})
         H, W = rgba.shape[:2]
         for c in CLIPS.get(v["id"], []):
             x, y, w, h = c["box"]

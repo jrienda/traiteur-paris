@@ -99,9 +99,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 .fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s calc(1.3s + var(--gd)) ease-in-out infinite alternate}
 .fc .cutv img.glow.spot{animation:glowin 1.4s .6s ease-out forwards,lamp 6.5s 2s ease-in-out infinite alternate}
 @keyframes glowin{to{opacity:1}}
+.fc .cutv img.glow.fail{mix-blend-mode:multiply;animation:fail var(--gt) calc(var(--gd) - 3s) linear infinite}
+@keyframes fail{0%,84%,86.5%,88%,93.5%,100%{opacity:0}85%{opacity:.8}87.2%{opacity:.6}90%,92%{opacity:1}}
 @keyframes neon{0%,84%,86.5%,88%,93.5%,100%{opacity:1}85%{opacity:.25}87.2%{opacity:.45}90%,92%{opacity:.08}}
 @keyframes lamp{0%{opacity:1}100%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}.fc .cutv img.glow.fail{opacity:0;animation:none}}
 .pol.cut .cutimg,.fc .cutv img{position:absolute;left:-22px;width:156px;top:0;height:118px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 .pol.cut .cap,.fc .cutv .cap{position:absolute;left:-22px;width:156px;bottom:0;height:16px;padding:0;overflow:visible}
 .fc .side.cutv{filter:none;background:none}
@@ -274,7 +276,7 @@ function clipHTML(g){const dw=Math.min(156,134*g.ar),dh=dw/g.ar,ox=-22+(156-dw)/
 function open(id){if(busy||F)return;const it=byId.get(id),d=dev.get(id),src=document.querySelector(`.pol[data-id="${id}"]`);if(!src)return;busy=true;
   const fc=document.createElement('div');const cut=d&&d.cut;const two=!cut&&!!(d&&(d.back||d.demo));fc.className='fc'+(two?' two':'');fc.setAttribute('role','dialog');fc.setAttribute('aria-label',it.n);
   FK=endK();fc.style.width=112*FK+'px';fc.style.height=134*FK+'px';fc.style.transformOrigin=`${56*FK}px ${67*FK}px`;
-  fc.innerHTML=cut?`<div class="zm" style="zoom:${FK}"><div class="fl"><div class="side front cutv"><img src="${d.cut}" alt="" decoding="async" style="background:url(${d.cut.replace(/\.webp$/,'thumb.webp')}) 50% 100%/contain no-repeat">${(d.glow&&d.cut===d.illu)?d.glow.map((g,k)=>g.fx==='clip'?clipHTML(g):`<img class="glow ${g.fx}" style="--gd:${(k*2.7+.4).toFixed(1)}s;--gt:${(7+k*4.3).toFixed(1)}s" src="${g.src}" alt="">`).join(''):''}<div class="cap${capCls(it.n)}">${esc(it.n)}</div></div></div></div>`:`<div class="zm" style="zoom:${FK}"><div class="fl">${sideHTML('front',photo(it,1),esc(it.n),capCls(it.n),'Retourner la photo')}${two?sideHTML('back',back(it),'','','Revenir à la photo principale'):''}</div></div>`;fitCaps(fc);
+  fc.innerHTML=cut?`<div class="zm" style="zoom:${FK}"><div class="fl"><div class="side front cutv"><img src="${d.cut}" alt="" decoding="async" style="background:url(${d.cut.replace(/\.webp$/,'thumb.webp')}) 50% 100%/contain no-repeat">${(d.glow&&d.cut===d.illu)?d.glow.map((g,k)=>g.fx==='clip'?clipHTML(g):`<img class="glow ${g.fx}" style="--gd:${((g.g??k)*2.7+.4).toFixed(1)}s;--gt:${(7+(g.g??k)*4.3).toFixed(1)}s" src="${g.src}" alt="">`).join(''):''}<div class="cap${capCls(it.n)}">${esc(it.n)}</div></div></div></div>`:`<div class="zm" style="zoom:${FK}"><div class="fl">${sideHTML('front',photo(it,1),esc(it.n),capCls(it.n),'Retourner la photo')}${two?sideHTML('back',back(it),'','','Revenir à la photo principale'):''}</div></div>`;fitCaps(fc);
   fc.style.transform=startT(it);$('focus').appendChild(fc);src.style.visibility='hidden';
   F={id,fc,src,it};app.classList.add('focused');
   requestAnimationFrame(()=>{fc.classList.add('up');scrim.classList.remove('out');scrim.classList.add('on');const a=fc.animate([{transform:startT(it)},{transform:endT()}],{duration:620,easing:'cubic-bezier(.2,.75,.15,1)',fill:'forwards'});a.onfinish=()=>{fc.style.transform=endT();a.cancel();busy=false;fc.querySelector('.front .corner')?.focus({preventScroll:true})}});
