@@ -129,7 +129,18 @@
    "back": "photos/26/back.webp",
    "cut": "photos/26/cut.webp",
    "provisional": true,
-   "illu": "photos/26/illu.webp"
+   "illu": "photos/26/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/26/toldo-0c081de1.mp4",
+     "x": 0.3607142857142857,
+     "y": 0.3582554517133956,
+     "w": 0.3142857142857143,
+     "h": 0.14537902388369678,
+     "ar": 1.453790238836968
+    }
+   ]
   },
   {
    "id": 28,
@@ -157,7 +168,18 @@
    "date": "2026-11-27",
    "front": "photos/49/front.webp",
    "cut": "photos/49/cut.webp",
-   "illu": "photos/49/illu.webp"
+   "illu": "photos/49/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/49/plantes-945ef4d3.mp4",
+     "x": 0.5607142857142857,
+     "y": 0.6151419558359621,
+     "w": 0.11785714285714285,
+     "h": 0.13144058885383805,
+     "ar": 1.4721345951629863
+    }
+   ]
   },
   {
    "id": 51,
@@ -212,7 +234,18 @@
    "front": "photos/57/front.webp",
    "back": "photos/57/back.webp",
    "cut": "photos/57/cut.webp",
-   "illu": "photos/57/illu.webp"
+   "illu": "photos/57/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/57/plantes-40e727ff.mp4",
+     "x": 0.6461780929866037,
+     "y": 0.5572139303482587,
+     "w": 0.24428684003152087,
+     "h": 0.1890547263681592,
+     "ar": 1.2626865671641792
+    }
+   ]
   },
   {
    "id": 58,
@@ -244,7 +277,18 @@
    "front": "photos/60/front.webp",
    "cut": "photos/60/cut.webp",
    "provisional": true,
-   "illu": "photos/60/illu.webp"
+   "illu": "photos/60/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/60/toldo-18d0b3eb.mp4",
+     "x": 0.04179728317659352,
+     "y": 0.25863770977295164,
+     "w": 0.9508881922675027,
+     "h": 0.28627838104639686,
+     "ar": 0.9447186574531096
+    }
+   ]
   },
   {
    "id": 61,
@@ -261,7 +305,27 @@
    "back": "photos/62/back.webp",
    "cut": "photos/62/cut.webp",
    "provisional": true,
-   "illu": "photos/62/illu.webp"
+   "illu": "photos/62/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/62/lanterne0-dbbe72e4.mp4",
+     "x": 0.45285714285714285,
+     "y": 0.49415515409139216,
+     "w": 0.06428571428571428,
+     "h": 0.1381509032943677,
+     "ar": 1.487778958554729
+    },
+    {
+     "fx": "clip",
+     "src": "photos/62/lanterne1-37b96bfe.mp4",
+     "x": 0.59,
+     "y": 0.4962805526036132,
+     "w": 0.06428571428571428,
+     "h": 0.1381509032943677,
+     "ar": 1.487778958554729
+    }
+   ]
   },
   {
    "id": 63,
@@ -410,7 +474,27 @@
    "date": "2026-11-30",
    "front": "photos/211/front.webp",
    "cut": "photos/211/cut.webp",
-   "illu": "photos/211/illu.webp"
+   "illu": "photos/211/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/211/lanterne0-a70a4a5c.mp4",
+     "x": 0.4471428571428571,
+     "y": 0.44490216271884653,
+     "w": 0.08571428571428572,
+     "h": 0.13388259526261587,
+     "ar": 1.4418125643666324
+    },
+    {
+     "fx": "clip",
+     "src": "photos/211/lanterne1-5a39df60.mp4",
+     "x": 0.6071428571428571,
+     "y": 0.44490216271884653,
+     "w": 0.08571428571428572,
+     "h": 0.13388259526261587,
+     "ar": 1.4418125643666324
+    }
+   ]
   },
   {
    "id": 212,
