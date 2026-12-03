@@ -616,73 +616,85 @@
    "id": 91,
    "date": "2026-12-03",
    "front": "photos/91/front.webp",
-   "cut": "photos/91/cut.webp"
+   "cut": "photos/91/cut.webp",
+   "illu": "photos/91/illu-ff5aec3b.webp"
   },
   {
    "id": 92,
    "date": "2026-12-03",
    "front": "photos/92/front.webp",
-   "cut": "photos/92/cut.webp"
+   "cut": "photos/92/cut.webp",
+   "illu": "photos/92/illu-1a4c79bc.webp"
   },
   {
    "id": 93,
    "date": "2026-12-03",
    "front": "photos/93/front.webp",
-   "cut": "photos/93/cut.webp"
+   "cut": "photos/93/cut.webp",
+   "illu": "photos/93/illu-85c78ebb.webp"
   },
   {
    "id": 96,
    "date": "2026-12-03",
    "front": "photos/96/front.webp",
-   "cut": "photos/96/cut.webp"
+   "cut": "photos/96/cut.webp",
+   "illu": "photos/96/illu-613e5d26.webp"
   },
   {
    "id": 97,
    "date": "2026-12-03",
    "front": "photos/97/front.webp",
-   "cut": "photos/97/cut.webp"
+   "cut": "photos/97/cut.webp",
+   "illu": "photos/97/illu-58caf8fc.webp"
   },
   {
    "id": 98,
    "date": "2026-12-03",
    "front": "photos/98/front.webp",
-   "cut": "photos/98/cut.webp"
+   "cut": "photos/98/cut.webp",
+   "illu": "photos/98/illu-688f36ca.webp"
   },
   {
    "id": 99,
    "date": "2026-12-03",
    "front": "photos/99/front.webp",
-   "cut": "photos/99/cut.webp"
+   "cut": "photos/99/cut.webp",
+   "illu": "photos/99/illu-18874c65.webp"
   },
   {
    "id": 100,
    "date": "2026-12-03",
    "front": "photos/100/front.webp",
-   "cut": "photos/100/cut.webp"
+   "cut": "photos/100/cut.webp",
+   "illu": "photos/100/illu-ff1e9ea0.webp"
   },
   {
    "id": 101,
    "date": "2026-12-03",
    "front": "photos/101/front.webp",
-   "cut": "photos/101/cut.webp"
+   "cut": "photos/101/cut.webp",
+   "illu": "photos/101/illu-086dcac4.webp"
   },
   {
    "id": 102,
    "date": "2026-12-03",
    "front": "photos/102/front.webp",
-   "cut": "photos/102/cut.webp"
+   "cut": "photos/102/cut.webp",
+   "illu": "photos/102/illu-79e1659b.webp"
   },
   {
    "id": 313,
    "date": "2026-12-03",
    "front": "photos/313/front.webp",
-   "cut": "photos/313/cut.webp"
+   "cut": "photos/313/cut.webp",
+   "illu": "photos/313/illu-078eb2e7.webp"
   },
   {
    "id": 314,
    "date": "2026-12-03",
    "front": "photos/314/front.webp",
-   "cut": "photos/314/cut.webp"
+   "cut": "photos/314/cut.webp",
+   "illu": "photos/314/illu-cec8049b.webp"
   }
  ]
 }
