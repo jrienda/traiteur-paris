@@ -99,9 +99,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 .fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s calc(1.3s + var(--gd)) ease-in-out infinite alternate}
 .fc .cutv img.glow.spot{animation:glowin 1.4s .6s ease-out forwards,lamp 6.5s 2s ease-in-out infinite alternate}
 @keyframes glowin{to{opacity:1}}
-@keyframes neon{0%,100%{opacity:1}6%{opacity:.78}8%{opacity:1}17%{opacity:.88}21%{opacity:.6}23%{opacity:1}36%{opacity:.9}40%{opacity:.7}42%{opacity:.98}54%{opacity:.8}57%{opacity:1}65%{opacity:.55}67%{opacity:.95}78%{opacity:.85}82%{opacity:1}90%{opacity:.7}93%{opacity:1}}
+@keyframes neon{0%,100%{opacity:.45}5%{opacity:.85}7%{opacity:.2}9%{opacity:.5}16%{opacity:.4}19%{opacity:1}20%{opacity:.15}22%{opacity:.55}33%{opacity:.4}37%{opacity:.75}39%{opacity:.1}41%{opacity:.45}52%{opacity:.5}55%{opacity:.9}56%{opacity:.25}58%{opacity:.45}66%{opacity:.35}69%{opacity:.8}70%{opacity:.05}72%{opacity:.6}74%{opacity:.4}84%{opacity:.5}87%{opacity:1}88%{opacity:.3}90%{opacity:.45}}
 @keyframes lamp{0%{opacity:1}100%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}.fc .cutv img.glow.neon{opacity:.45}}
 .pol.cut .cutimg,.fc .cutv img{position:absolute;left:-22px;width:156px;top:0;height:118px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 .pol.cut .cap,.fc .cutv .cap{position:absolute;left:-22px;width:156px;bottom:0;height:16px;padding:0;overflow:visible}
 .fc .side.cutv{filter:none;background:none}

@@ -87,7 +87,7 @@ def neon(rgba, boxes, color="red", k=1.55, gain=1.0):
     halo = np.clip(blur(m, 8) * 1.8, 0, 1)
     col = np.zeros(rgba.shape[:2] + (3,))
     col[:] = NEON[color][0]
-    return col, np.clip(halo * keep * 0.5 * gain, 0, 1)
+    return col, np.clip(halo * keep * 1.3 * gain, 0, 1)   # fort : le site le pose à ~45 % et le fait grésiller
 
 
 def lamp(rgba, lamps, gain=1.0):
