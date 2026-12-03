@@ -61,8 +61,8 @@ nom versionné `illu-<hash>` car /photos est en cache un an : ne jamais réécri
   même en mode photos.
 - `?photos` ou `?aquarelle` dans l'URL forcent un mode (priorité sur le choix enregistré).
 - **Détails qui respirent** (carte ouverte seulement, mode Illustration) : champ `glow` de visits.json, généré par
-  `scripts/glow.py` (zones à la main dans `SPOTS`/`CLIPS`). `neon` = néon qui grésille (99 Gourmet Royal, 102 Panda Fast Food),
-  `lamp` = lampes qui respirent (91), `clip` = petit vidéo Opper en boucle posé sur une zone (91 : le chat remue la queue,
+  `scripts/glow.py` (zones à la main dans `SPOTS`/`CLIPS`). `neon` = néon qui grésille (99 Gourmet Royal, 102 Panda Fast Food, 187 Royal Seng ; vert : 206 Thé Vert),
+  `lamp` = lampes qui respirent (91, 188 Chez Line), `spot` = focos qui éclairent le bandeau (58 Laolao), `clip` = petit vidéo Opper en boucle posé sur une zone (91 : le chat remue la queue,
   `cola-*.mp4` + `.webm`). Désactivé si prefers-reduced-motion. Relancer glow.py si l'illu d'un de ces lieux change.
 - Version exacte d'avant les aquarelles : branche git `version-fotos` (= main juste avant les aquarelles) (seulement si Javier demande de revenir à ce code-là).
 

@@ -221,7 +221,13 @@
    "back": "photos/58/back.webp",
    "cut": "photos/58/cut.webp",
    "provisional": true,
-   "illu": "photos/58/illu.webp"
+   "illu": "photos/58/illu.webp",
+   "glow": [
+    {
+     "fx": "spot",
+     "src": "photos/58/glow-spot0-46661c1d.webp"
+    }
+   ]
   },
   {
    "id": 59,
@@ -361,7 +367,13 @@
    "front": "photos/206/front.webp",
    "cut": "photos/206/cut.webp",
    "provisional": true,
-   "illu": "photos/206/illu.webp"
+   "illu": "photos/206/illu.webp",
+   "glow": [
+    {
+     "fx": "neon",
+     "src": "photos/206/glow-neon0-26ee17ac.webp"
+    }
+   ]
   },
   {
    "id": 207,
@@ -487,14 +499,34 @@
    "date": "2026-12-02",
    "front": "photos/187/front.webp",
    "cut": "photos/187/cut.webp",
-   "illu": "photos/187/illu.webp"
+   "illu": "photos/187/illu.webp",
+   "glow": [
+    {
+     "fx": "neon",
+     "src": "photos/187/glow-neon0-7ad26519.webp"
+    },
+    {
+     "fx": "neon",
+     "src": "photos/187/glow-neon1-5536c264.webp"
+    }
+   ]
   },
   {
    "id": 188,
    "date": "2026-12-02",
    "front": "photos/188/front.webp",
    "cut": "photos/188/cut.webp",
-   "illu": "photos/188/illu.webp"
+   "illu": "photos/188/illu.webp",
+   "glow": [
+    {
+     "fx": "lamp",
+     "src": "photos/188/glow-lamp0-3e50b9dc.webp"
+    },
+    {
+     "fx": "lamp",
+     "src": "photos/188/glow-lamp1-8e067c0d.webp"
+    }
+   ]
   },
   {
    "id": 189,

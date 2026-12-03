@@ -96,7 +96,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 @media(prefers-reduced-motion:reduce){.fc .cutv video.clip{display:none}}
 .fc .cutv img.glow{mix-blend-mode:screen;background:none!important;opacity:0;animation:glowin .9s .45s ease-out forwards}
 .fc .cutv img.glow.neon{animation:glowin .5s .5s steps(3,jump-end) forwards,neon var(--gt) calc(var(--gd) - 3s) linear infinite}
-.fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s 1.7s ease-in-out infinite alternate}
+.fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s calc(1.3s + var(--gd)) ease-in-out infinite alternate}
+.fc .cutv img.glow.spot{animation:glowin 1.4s .6s ease-out forwards,lamp 6.5s 2s ease-in-out infinite alternate}
 @keyframes glowin{to{opacity:1}}
 @keyframes neon{0%,84%,86.5%,88%,93.5%,100%{opacity:1}85%{opacity:.25}87.2%{opacity:.45}90%,92%{opacity:.08}}
 @keyframes lamp{0%{opacity:1}100%{opacity:.55}}

@@ -6,10 +6,12 @@ seulement dans la carte ouverte.
   neon  : lettres de néon rouges (repérées par la couleur dans des zones données)
           + halo ; le site les fait grésiller de temps en temps.
   lamp  : halo chaud autour de lampes (centres et rayons donnés) ; respiration lente.
+  spot  : focos sous un auvent qui éclairent le rótulo vers le bas ; respiration lente.
 
     python3 scripts/glow.py            # (re)génère tous les lieux de SPOTS
+    python3 scripts/glow.py 58 206     # seulement ces lieux
 """
-import hashlib, io, json
+import hashlib, io, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -29,6 +31,20 @@ SPOTS = {
     91: [  # Cathay House : deux suspensions du présentoir
         ("lamp", {"lamps": [(583, 517, 26), (505, 527, 22)]}),
     ],
+    206: [  # Thé Vert : néon vert en écriture
+        ("neon", {"boxes": [(612, 278, 918, 358)], "color": "green", "gain": 0.6}),
+    ],
+    187: [  # Royal Seng : « RESTAURANT RAPIDE » et les caractères verticaux, chacun son rythme
+        ("neon", {"boxes": [(768, 528, 1002, 597)], "k": 1.35, "gain": 0.7}),
+        ("neon", {"boxes": [(503, 538, 572, 762)], "k": 1.35, "gain": 0.7}),
+    ],
+    188: [  # Chez Line : trois suspensions, puis la guirlande d'ampoules sous le store
+        ("lamp", {"lamps": [(330, 540, 22), (442, 540, 22), (452, 566, 12)], "gain": 1.3}),
+        ("lamp", {"lamps": [(x, 472, 7) for x in (196, 263, 321, 376, 437, 494, 563, 619, 681, 736)]}),
+    ],
+    58: [  # Laolao : quatre focos éclairent le bandeau « Cantine asiatique LAOLAO »
+        ("spot", {"spots": [(377, 458), (585, 458), (768, 458), (963, 458)], "reach": 85}),
+    ],
 }
 
 
@@ -39,10 +55,19 @@ CLIPS = {
 }
 
 
-def neon(rgba, boxes):
+NEON = {  # teinte du halo, cœur du tube
+    "red": ((255, 70, 55), (255, 150, 130)),
+    "green": ((120, 255, 140), (215, 255, 215)),
+}
+
+
+def neon(rgba, boxes, color="red", k=1.55, gain=1.0):
     rgb = rgba[..., :3].astype(float)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    red = (r > 120) & (r > g * 1.55) & (r > b * 1.45)
+    if color == "green":
+        red = (g > 165) & (g > r + 22) & (g > b + 12)
+    else:
+        red = (r > 120) & (r > g * k) & (r > b * 1.45)
     zone = np.zeros(red.shape, bool)
     for x0, y0, x1, y1 in boxes:
         zone[y0:y1, x0:x1] = True
@@ -51,14 +76,14 @@ def neon(rgba, boxes):
     halo = np.asarray(m.filter(ImageFilter.GaussianBlur(7)), float) / 255
     halo = np.clip(halo * 1.6, 0, 1)
     col = np.zeros(rgb.shape)
-    col[:] = (255, 70, 55)
-    hot = np.array([255, 150, 130.0])                # cœur du tube, plus clair
+    col[:] = NEON[color][0]
+    hot = np.array(NEON[color][1], float)             # cœur du tube, plus clair
     col = col * (1 - core[..., None]) + hot * core[..., None]
-    a = np.clip(core * 0.55 + halo * 0.32, 0, 1)
+    a = np.clip((core * 0.55 + halo * 0.32) * gain, 0, 1)
     return col, a
 
 
-def lamp(rgba, lamps):
+def lamp(rgba, lamps, gain=1.0):
     H, W = rgba.shape[:2]
     y, x = np.mgrid[0:H, 0:W].astype(float)
     a = np.zeros((H, W))
@@ -72,13 +97,35 @@ def lamp(rgba, lamps):
     a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), float) / 255
     col = np.zeros(rgba.shape[:2] + (3,))
     col[:] = (255, 214, 150)
+    return col, np.clip(a * gain, 0, 1)
+
+
+def spot(rgba, spots, reach=70):
+    H, W = rgba.shape[:2]
+    y, x = np.mgrid[0:H, 0:W].astype(float)
+    a = np.zeros((H, W))
+    for cx, cy in spots:
+        dy = y - cy
+        a = np.maximum(a, np.exp(-(np.hypot(x - cx, dy) / 9) ** 2) * 0.9)          # le foco
+        cone = (dy > 0) & (np.abs(x - cx) < 10 + dy * 0.9)                        # faisceau
+        fall = np.exp(-(dy / reach) ** 2) * np.exp(-((x - cx) / (35 + dy * 0.9)) ** 2) * 0.8
+        a = np.maximum(a, np.where(cone, fall, 0))
+    a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), float) / 255
+    lum = rgba[..., :3].astype(float).mean(axis=2)
+    a = a * np.clip((lum - 70) / 110, 0, 1)                                        # la lumière glisse sur les lettres noires
+    col = np.zeros(rgba.shape[:2] + (3,))
+    col[:] = (255, 226, 175)
     return col, a
 
 
+FX = {"neon": neon, "lamp": lamp, "spot": spot}
+
+
 def main():
+    only = {int(a) for a in sys.argv[1:]}
     data = json.loads(VISITS.read_text())
     for v in data["visits"]:
-        if v["id"] not in SPOTS or not v.get("illu"):
+        if v["id"] not in SPOTS or not v.get("illu") or (only and v["id"] not in only):
             continue
         src = ROOT / v["illu"]
         rgba = np.asarray(Image.open(src).convert("RGBA"))
@@ -86,7 +133,7 @@ def main():
             old.unlink()
         out = []
         for k, (fx, cfg) in enumerate(SPOTS[v["id"]]):
-            col, a = neon(rgba, **cfg) if fx == "neon" else lamp(rgba, **cfg)
+            col, a = FX[fx](rgba, **cfg)
             a = a * (rgba[..., 3] / 255)
             im = Image.fromarray(np.dstack([col, a * 255]).astype(np.uint8), "RGBA")
             buf = io.BytesIO(); im.save(buf, "WEBP", quality=85)
