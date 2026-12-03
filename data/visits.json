@@ -373,11 +373,6 @@
      "fx": "neon",
      "src": "photos/206/glow-neon0-a23e7c1e.webp",
      "g": 0
-    },
-    {
-     "fx": "fail",
-     "src": "photos/206/glow-fail1-c9f9a081.webp",
-     "g": 0
     }
    ]
   },
@@ -513,18 +508,8 @@
      "g": 0
     },
     {
-     "fx": "fail",
-     "src": "photos/187/glow-fail1-82082672.webp",
-     "g": 0
-    },
-    {
      "fx": "neon",
-     "src": "photos/187/glow-neon2-f5b9381f.webp",
-     "g": 1
-    },
-    {
-     "fx": "fail",
-     "src": "photos/187/glow-fail3-6e70a804.webp",
+     "src": "photos/187/glow-neon1-f5b9381f.webp",
      "g": 1
     }
    ]
@@ -732,18 +717,8 @@
      "g": 0
     },
     {
-     "fx": "fail",
-     "src": "photos/99/glow-fail1-1488d6cf.webp",
-     "g": 0
-    },
-    {
      "fx": "neon",
-     "src": "photos/99/glow-neon2-6aeea99d.webp",
-     "g": 1
-    },
-    {
-     "fx": "fail",
-     "src": "photos/99/glow-fail3-05d34993.webp",
+     "src": "photos/99/glow-neon1-6aeea99d.webp",
      "g": 1
     }
    ]
@@ -772,11 +747,6 @@
     {
      "fx": "neon",
      "src": "photos/102/glow-neon0-62f5cf99.webp",
-     "g": 0
-    },
-    {
-     "fx": "fail",
-     "src": "photos/102/glow-fail1-c52b0dae.webp",
      "g": 0
     }
    ]

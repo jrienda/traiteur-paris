@@ -95,15 +95,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 #app.focused .fc.up .cutv video.clip{opacity:1}
 @media(prefers-reduced-motion:reduce){.fc .cutv video.clip{display:none}}
 .fc .cutv img.glow{mix-blend-mode:screen;background:none!important;opacity:0;animation:glowin .9s .45s ease-out forwards}
-.fc .cutv img.glow.neon{animation:glowin .5s .5s steps(3,jump-end) forwards,neon var(--gt) calc(var(--gd) - 3s) linear infinite}
+.fc .cutv img.glow.neon{animation:glowin .5s .5s steps(3,jump-end) forwards,neon calc(2.3s + var(--gd) * .35) calc(var(--gd) * -1) linear infinite}
 .fc .cutv img.glow.lamp{animation:glowin 1.2s .5s ease-out forwards,lamp 5.2s calc(1.3s + var(--gd)) ease-in-out infinite alternate}
 .fc .cutv img.glow.spot{animation:glowin 1.4s .6s ease-out forwards,lamp 6.5s 2s ease-in-out infinite alternate}
 @keyframes glowin{to{opacity:1}}
-.fc .cutv img.glow.fail{mix-blend-mode:multiply;animation:fail var(--gt) calc(var(--gd) - 3s) linear infinite}
-@keyframes fail{0%,84%,86.5%,88%,93.5%,100%{opacity:0}85%{opacity:.8}87.2%{opacity:.6}90%,92%{opacity:1}}
-@keyframes neon{0%,84%,86.5%,88%,93.5%,100%{opacity:1}85%{opacity:.25}87.2%{opacity:.45}90%,92%{opacity:.08}}
+@keyframes neon{0%,100%{opacity:1}6%{opacity:.78}8%{opacity:1}17%{opacity:.88}21%{opacity:.6}23%{opacity:1}36%{opacity:.9}40%{opacity:.7}42%{opacity:.98}54%{opacity:.8}57%{opacity:1}65%{opacity:.55}67%{opacity:.95}78%{opacity:.85}82%{opacity:1}90%{opacity:.7}93%{opacity:1}}
 @keyframes lamp{0%{opacity:1}100%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}.fc .cutv img.glow.fail{opacity:0;animation:none}}
+@media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}}
 .pol.cut .cutimg,.fc .cutv img{position:absolute;left:-22px;width:156px;top:0;height:118px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 .pol.cut .cap,.fc .cutv .cap{position:absolute;left:-22px;width:156px;bottom:0;height:16px;padding:0;overflow:visible}
 .fc .side.cutv{filter:none;background:none}
