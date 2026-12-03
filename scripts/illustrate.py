@@ -140,6 +140,8 @@ def main():
     visit["illu"] = f"photos/{a.id}/{name}.webp"
     vf.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{a.id}: {name}.webp {s1}, {name}thumb.webp {s2}")
+    import share_pages  # aperçu de partage (photos/<id>/og-*.jpg, s/<id>.html) suit l'aquarelle
+    share_pages.main()
 
 
 if __name__ == "__main__":

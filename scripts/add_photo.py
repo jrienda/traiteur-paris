@@ -149,6 +149,10 @@ def main():
         with open(VISITS, "w", encoding="utf-8") as f:
             json.dump(V, f, ensure_ascii=False, indent=1)
             f.write("\n")
+    try:  # page de partage /s/<id> du nouveau lieu
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import share_pages; share_pages.main()
+    except Exception as e:
+        print("share_pages :", e, file=sys.stderr)
     print("RESULT " + json.dumps(res, ensure_ascii=False))
 
 

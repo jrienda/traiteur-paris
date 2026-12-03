@@ -66,6 +66,12 @@ nom versionné `illu-<hash>` car /photos est en cache un an : ne jamais réécri
   `cola-*.mp4` + `.webm`). Désactivé si prefers-reduced-motion. Relancer glow.py si l'illu d'un de ces lieux change.
 - Version exacte d'avant les aquarelles : branche git `version-fotos` (= main juste avant les aquarelles) (seulement si Javier demande de revenir à ce code-là).
 
+## Partage
+Carte ouverte → bouton « Partager » (feuille de partage du téléphone, sinon copie du lien). Le lien est `/s/<id>` :
+page `s/<id>.html` avec l'aperçu Open Graph (nom, adresse, image `photos/<id>/og-<hash>.jpg` 1200×630 tirée de l'aquarelle),
+qui renvoie vers `/?t=<id>` = site ouvert sur cette fiche. Généré par `scripts/share_pages.py`, lancé automatiquement par
+add_photo.py et illustrate.py ; le relancer à la main si `places.json` change (nom, adresse). Committer `s/` et les `og-*.jpg`.
+
 ## Inbox (originaux avec GPS)
 Javier peut déposer les originaux dans `inbox/` (Safari → github.com → Add file → Upload files → Parcourir/Fichiers).
 L'action GitHub `.github/workflows/inbox.yml` lance `scripts/process_inbox.py` : match GPS sûr → visite ajoutée et fichier supprimé ;
@@ -85,7 +91,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
 - Pas de noms sous les façades (légendes masquées).
 - Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
-- Pas de boutons de contrôle visibles, sauf le switch Illustration | Photos (en haut à droite, masqué quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
+- Pas de boutons de contrôle visibles, sauf le switch Illustration | Photos (en haut à droite, masqué quand une carte est ouverte) et « Partager » (en bas au centre, visible seulement quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
 Servir en local : `python3 -m http.server` (le fetch ne marche pas en file://). `?demo` affiche des cartes d'exemple si `visits.json` est vide.
