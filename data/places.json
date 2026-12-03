@@ -3436,6 +3436,28 @@
    "lng": 2.2932821,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Traiteur%20Pan%20Fu%2C%2023%20Rue%20Desaix%2C%2075015%20Paris&query_place_id=ChIJcWrRAhxw5kcRztxhVWtxa38",
    "r": 1.12
+  },
+  {
+   "id": 314,
+   "label": "91b",
+   "name": "Lian Fa",
+   "address": "102 Rue de Meaux, 75019 Paris",
+   "arr": "19e",
+   "lat": 48.885135,
+   "lng": 2.3806489,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Lian%20Fa%2C%20102%20Rue%20de%20Meaux%2C%2075019%20Paris&query_place_id=ChIJXV4h5qFt5kcRB-P2LfUUf28",
+   "r": -2.18
+  },
+  {
+   "id": 313,
+   "label": "96b",
+   "name": "La Grande Muraille",
+   "address": "21 Av. Jean Jaurès, 75019 Paris",
+   "arr": "19e",
+   "lat": 48.8836844,
+   "lng": 2.3730341,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=La%20Grande%20Muraille%2C%2021%20Av.%20Jean%20Jaur%C3%A8s%2C%2075019%20Paris&query_place_id=ChIJy3T4o9lt5kcR1xU0oIGBAnI",
+   "r": 0.42
   }
  ]
 }
