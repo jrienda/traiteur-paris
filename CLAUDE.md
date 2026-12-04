@@ -95,7 +95,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Pas de noms sous les façades (légendes masquées).
 - Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
 - Pas de boutons de contrôle visibles, sauf : le switch Illustration | Photos (en haut à droite) ; la pilule « Buy me a coffee »
-  (en bas à gauche sous le sous-titre, lien https://buymeacoffee.com/plusquecafe) ; le slider de zoom à droite (bureau seulement :
+  (en bas à droite ; sur téléphone sous le titre, lien https://buymeacoffee.com/plusquecafe) ; le slider de zoom à droite (bureau seulement :
   hover + pointeur fin + ≥760 px) ; le bouton partager = icône ronde (en bas au centre, seulement fiche ouverte). Tout sauf partager est masqué fiche ouverte.
 - Bureau : cartes plus grandes (MINS .8 au lieu de .5) ; molette = zoom, trackpad à deux doigts = déplacement, ctrl/pincement = zoom ; clavier + − 0 et flèches.
 - Langue : selon le téléphone (fr, es, sinon en ; `?lang=xx` pour forcer). Dictionnaire `TX` dans index.html. Le titre « Les traiteurs chinois » reste en français partout.
