@@ -87,12 +87,20 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Façades en aquarelle (`illu`, voir plus haut) affichées à la place des cuts ; les cuts restent la base et le repli.
 - Façades détourées (`photos/<id>/cut.webp` + `cutthumb.webp`, champ `cut` dans visits.json) : contour précis tracé à la main, ombre intégrée à l'image ; pas de coin plié. Tous les lieux ont un `cut` ; `provisional: true` = recadrage provisoire (obstacle devant), à refaire quand Javier renvoie une photo (régénérer front + cut, retirer provisional).
 - Carte : papier blanc chaud, ombres en couches. Photos affichées telles quelles (aucun filtre, vignette ni grain). Ne pas écrire « polaroid » dans l'interface.
-- Coin supérieur droit plié **uniquement** si photo secrète. Clic sur le coin → rotation 3D, le dos montre la photo secrète, **sans légende**, coin plié côté gauche.
+- Fiche ouverte : toucher la façade → rotation 3D, le dos = carte papier avec arrondissement, nom, adresse et icône (pin) vers Google Maps.
+  La photo secrète (`back`) n'est plus affichée (gardée dans les données). Plus de coin plié.
+- Fiche ouverte : pincer/molette = zoom sur la fiche (glisser pour se déplacer) ; dézoomer en dessous de ~0,8 ou toucher à côté → retour à la carte.
 - Clic sur une carte → zoom vers le centre, fond éclairci vers le blanc + flou gaussien de la carte (backdrop-filter), transitions douces ; clic sur la carte → retour exact à sa place.
 - Cartes : petit éventail (≤5°) uniquement au zoom, retour rapide sans oscillation ; rien au déplacement ; désactivé si prefers-reduced-motion.
 - Pas de noms sous les façades (légendes masquées).
 - Écartement des façades : une seule disposition globale (calculée au chargement), appliquée progressivement selon le zoom (smoothstep fitS×1,7 → ×3,4), sans transition CSS ni recalcul → aucun saut ; traits d'encre en DOM (.tie) vers le point.
-- Pas de boutons de contrôle visibles, sauf le switch Illustration | Photos (en haut à droite, masqué quand une carte est ouverte) et « Partager » (en bas au centre, visible seulement quand une carte est ouverte). Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
+- Pas de boutons de contrôle visibles, sauf : le switch Illustration | Photos (en haut à droite) ; la pilule « Buy me a coffee »
+  (en bas à gauche sous le sous-titre, lien https://buymeacoffee.com/plusquecafe) ; le slider de zoom à droite (bureau seulement :
+  hover + pointeur fin + ≥760 px) ; le bouton partager = icône ronde (en bas au centre, seulement fiche ouverte). Tout sauf partager est masqué fiche ouverte.
+- Bureau : cartes plus grandes (MINS .8 au lieu de .5) ; molette = zoom, trackpad à deux doigts = déplacement, ctrl/pincement = zoom ; clavier + − 0 et flèches.
+- Langue : selon le téléphone (fr, es, sinon en ; `?lang=xx` pour forcer). Dictionnaire `TX` dans index.html. Le titre « Les traiteurs chinois » reste en français partout.
+- Petites notes (bulle + flèche dessinée, microanimations, ~3 s) : après 30 s dans un même mode → vers l'autre mode (une seule fois par appareil, localStorage `nudgeMode`) ;
+  après 3 min → vers le café (une fois par visite). `?nudgetest` = délais courts pour tester. Pas d'indication « Pincez pour explorer » (retirée à la demande de Javier). Polices : Cormorant Garamond (tout), Syne (sous-titre, majuscules espacées).
 
 ## Développement
 Servir en local : `python3 -m http.server` (le fetch ne marche pas en file://). `?demo` affiche des cartes d'exemple si `visits.json` est vide.
