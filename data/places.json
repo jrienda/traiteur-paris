@@ -15,7 +15,6 @@
   6,
   29,
   50,
-  73,
   96,
   119,
   142,
@@ -831,28 +830,6 @@
    "r": 2.3
   },
   {
-   "id": 73,
-   "label": "73",
-   "name": "Comme à la maison",
-   "address": "25 Rue Jean-Pierre Timbaud, 75011 Paris",
-   "arr": "11e",
-   "lat": 48.865484,
-   "lng": 2.368536,
-   "gmaps": "https://www.google.com/maps/search/?api=1&query=Comme%20%C3%A0%20la%20maison%2C%2025%20Rue%20Jean-Pierre%20Timbaud%2C%2075011%20Paris&query_place_id=ChIJ_UF2Tv1t5kcRgbBHWgNG9-g",
-   "r": -0.81
-  },
-  {
-   "id": 74,
-   "label": "74",
-   "name": "Chez Huang",
-   "address": "19 Av. de la République, 75011 Paris",
-   "arr": "11e",
-   "lat": 48.866182,
-   "lng": 2.370637,
-   "gmaps": "https://www.google.com/maps/search/?api=1&query=Chez%20Huang%2C%2019%20Av.%20de%20la%20R%C3%A9publique%2C%2075011%20Paris&query_place_id=ChIJcTImTolt5kcRibNbaZrmRts",
-   "r": -0.76
-  },
-  {
    "id": 75,
    "label": "75",
    "name": "Ben Long",
@@ -873,17 +850,6 @@
    "lng": 2.370982,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Asian%20Touch%2C%20211%20Rue%20Saint-Maur%2C%2075010%20Paris&query_place_id=ChIJVVVhqOFt5kcR1Y9PIvmBBUU",
    "r": 1.43
-  },
-  {
-   "id": 77,
-   "label": "77",
-   "name": "O'Riz Blanc",
-   "address": "3 Rue Louis Bonnet 3, 75011 Paris",
-   "arr": "11e",
-   "lat": 48.8704,
-   "lng": 2.376345,
-   "gmaps": "https://www.google.com/maps/search/?api=1&query=O%27Riz%20Blanc%2C%203%20Rue%20Louis%20Bonnet%203%2C%2075011%20Paris&query_place_id=ChIJNYWXlH9t5kcRioY9jaxTXAs",
-   "r": -2.04
   },
   {
    "id": 78,
