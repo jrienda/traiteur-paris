@@ -841,17 +841,6 @@
    "r": 0.13
   },
   {
-   "id": 76,
-   "label": "76",
-   "name": "Asian Touch",
-   "address": "211 Rue Saint-Maur, 75010 Paris",
-   "arr": "10e",
-   "lat": 48.872738,
-   "lng": 2.370982,
-   "gmaps": "https://www.google.com/maps/search/?api=1&query=Asian%20Touch%2C%20211%20Rue%20Saint-Maur%2C%2075010%20Paris&query_place_id=ChIJVVVhqOFt5kcR1Y9PIvmBBUU",
-   "r": 1.43
-  },
-  {
    "id": 78,
    "label": "78",
    "name": "Tang Gourmet",
