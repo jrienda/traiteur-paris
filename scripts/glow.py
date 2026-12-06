@@ -54,6 +54,14 @@ CLIPS = {
     91: [{"src": "photos/91/cola-58108e78.mp4", "box": (545, 760, 150, 120)}],  # le chat remue la queue
     26: [{"src": "photos/26/toldo-7660ae36.mp4", "box": (500, 370, 450, 124), "maskimg": "photos/26/toldo-mask-4c1a8ef3.png"}],  # Traiteur de la Gare : le toldo ondule
     60: [{"src": "photos/60/toldo-d0b8443c.mp4", "box": (40, 310, 916, 262), "maskimg": "photos/60/toldo-mask-33474654.png"}],  # Traiteur Chinois : le toldo et son rabat
+    101: [{"src": "photos/101/toldo-19f36f71.mp4", "box": (202, 334, 1049, 98), "maskimg": "photos/101/toldo-mask-509cacb1.png"}],  # New Festin Impérial : le toldo ondule
+    252: [{"src": "photos/252/toldo-5b2b6c89.mp4", "box": (246, 325, 907, 209), "maskimg": "photos/252/toldo-mask-d8c37813.png"}],  # Le Délice de Vaugirard : le toldo ondule
+    180: [{"src": "photos/180/toldo-17213a6a.mp4", "box": (130, 337, 792, 209), "maskimg": "photos/180/toldo-mask-17462b89.png"}],  # Zen Délices : le toldo ondule
+    56: [{"src": "photos/56/toldo-2fc8471a.mp4", "box": (254, 246, 918, 188), "maskimg": "photos/56/toldo-mask-f93aaf99.png"}],  # Cabane Délicieuse : le toldo ondule
+    210: [{"src": "photos/210/toldo-b6226177.mp4", "box": (290, 333, 808, 83), "maskimg": "photos/210/toldo-mask-4cfcd508.png"}],  # Thai Chine : le toldo ondule
+    98: [{"src": "photos/98/toldo-10e85c76.mp4", "box": (159, 281, 1081, 197), "maskimg": "photos/98/toldo-mask-df006c51.png"}],  # Aux Saveurs Secrétan : le toldo ondule
+    219: [{"src": "photos/219/toldo-6b7ae4f1.mp4", "box": (264, 237, 918, 164), "maskimg": "photos/219/toldo-mask-7538a382.png"}],  # Lys d'Asia : le toldo ondule
+    29: [{"src": "photos/29/toldo-6c863a17.mp4", "box": (137, 310, 712, 98), "maskimg": "photos/29/toldo-mask-cf88c3da.png"}],  # Maison LY's : le toldo ondule
     57: [{"src": "photos/57/plantes-7d9e3437.mp4", "box": (820, 560, 310, 190)}],  # Aux Délices de Gambetta : les plantes de la vitrine
     49: [{"src": "photos/49/plantes-44d96143.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
     62: [{"src": "photos/62/lanterne0-9c55d9f6.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-db6e69c9.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent

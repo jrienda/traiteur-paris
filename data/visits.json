@@ -155,7 +155,19 @@
    "date": "2026-11-27",
    "front": "photos/29/front.webp",
    "cut": "photos/29/cut.webp",
-   "illu": "photos/29/illu.webp"
+   "illu": "photos/29/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/29/toldo-6c863a17.mp4",
+     "x": 0.142263759086189,
+     "y": 0.3118712273641851,
+     "w": 0.7393561786085151,
+     "h": 0.09859154929577464,
+     "ar": 0.9688128772635815,
+     "mi": "photos/29/toldo-mask-cf88c3da.png"
+    }
+   ]
   },
   {
    "id": 46,
@@ -227,7 +239,19 @@
    "date": "2026-11-27",
    "front": "photos/56/front.webp",
    "cut": "photos/56/cut.webp",
-   "illu": "photos/56/illu.webp"
+   "illu": "photos/56/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/56/toldo-2fc8471a.mp4",
+     "x": 0.18142857142857144,
+     "y": 0.265658747300216,
+     "w": 0.6557142857142857,
+     "h": 0.20302375809935205,
+     "ar": 1.511879049676026,
+     "mi": "photos/56/toldo-mask-f93aaf99.png"
+    }
+   ]
   },
   {
    "id": 57,
@@ -507,7 +531,19 @@
    "date": "2026-11-30",
    "front": "photos/210/front.webp",
    "cut": "photos/210/cut.webp",
-   "illu": "photos/210/illu.webp"
+   "illu": "photos/210/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/210/toldo-b6226177.mp4",
+     "x": 0.20714285714285716,
+     "y": 0.3546325878594249,
+     "w": 0.5771428571428572,
+     "h": 0.08839190628328009,
+     "ar": 1.490947816826411,
+     "mi": "photos/210/toldo-mask-4cfcd508.png"
+    }
+   ]
   },
   {
    "id": 211,
@@ -602,7 +638,19 @@
    "date": "2026-12-02",
    "front": "photos/180/front.webp",
    "cut": "photos/180/cut.webp",
-   "illu": "photos/180/illu.webp"
+   "illu": "photos/180/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/180/toldo-17213a6a.mp4",
+     "x": 0.13131313131313133,
+     "y": 0.3481404958677686,
+     "w": 0.8,
+     "h": 0.2159090909090909,
+     "ar": 1.0227272727272727,
+     "mi": "photos/180/toldo-mask-17462b89.png"
+    }
+   ]
   },
   {
    "id": 181,
@@ -675,7 +723,19 @@
    "front": "photos/219/front.webp",
    "cut": "photos/219/cut.webp",
    "provisional": true,
-   "illu": "photos/219/illu.webp"
+   "illu": "photos/219/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/219/toldo-6b7ae4f1.mp4",
+     "x": 0.20512820512820512,
+     "y": 0.23535253227408143,
+     "w": 0.7132867132867133,
+     "h": 0.1628599801390268,
+     "ar": 1.2780536246276069,
+     "mi": "photos/219/toldo-mask-7538a382.png"
+    }
+   ]
   },
   {
    "id": 220,
@@ -753,7 +813,19 @@
    "date": "2026-12-02",
    "front": "photos/252/front.webp",
    "cut": "photos/252/cut.webp",
-   "illu": "photos/252/illu.webp"
+   "illu": "photos/252/illu.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/252/toldo-5b2b6c89.mp4",
+     "x": 0.1757142857142857,
+     "y": 0.3403141361256545,
+     "w": 0.6478571428571429,
+     "h": 0.218848167539267,
+     "ar": 1.4659685863874345,
+     "mi": "photos/252/toldo-mask-d8c37813.png"
+    }
+   ]
   },
   {
    "id": 253,
@@ -849,7 +921,19 @@
    "date": "2026-12-03",
    "front": "photos/98/front.webp",
    "cut": "photos/98/cut.webp",
-   "illu": "photos/98/illu-688f36ca.webp"
+   "illu": "photos/98/illu-688f36ca.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/98/toldo-10e85c76.mp4",
+     "x": 0.11357142857142857,
+     "y": 0.30085653104925053,
+     "w": 0.7721428571428571,
+     "h": 0.21092077087794434,
+     "ar": 1.4989293361884368,
+     "mi": "photos/98/toldo-mask-df006c51.png"
+    }
+   ]
   },
   {
    "id": 99,
@@ -882,7 +966,19 @@
    "date": "2026-12-03",
    "front": "photos/101/front.webp",
    "cut": "photos/101/cut.webp",
-   "illu": "photos/101/illu-086dcac4.webp"
+   "illu": "photos/101/illu-086dcac4.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/101/toldo-19f36f71.mp4",
+     "x": 0.1442857142857143,
+     "y": 0.33874239350912777,
+     "w": 0.7492857142857143,
+     "h": 0.09939148073022312,
+     "ar": 1.4198782961460445,
+     "mi": "photos/101/toldo-mask-509cacb1.png"
+    }
+   ]
   },
   {
    "id": 102,
