@@ -97,6 +97,7 @@ Les pièces jointes du chat Claude arrivent sans EXIF (pas de GPS ni date) : ide
 - Pas de boutons de contrôle visibles, sauf : le switch Illustration | Photos (en haut à droite) ; la pilule « Support the project » (fr Soutenir le projet, es Apoya el proyecto)
   (en bas à droite ; sur téléphone sous le titre, lien https://buymeacoffee.com/plusquecafe) ; le slider de zoom à droite (bureau seulement :
   hover + pointeur fin + ≥760 px) ; le bouton partager = icône ronde (en bas au centre, seulement fiche ouverte). Tout sauf partager est masqué fiche ouverte.
+- Llovizna : s'il pleut à Paris (Open-Meteo, côté navigateur, cache 15 min), fine pluie à l'aquarelle (traits gris-bleu de l'eau + petites taches qui s'étalent) entre le plan et les façades, papier légèrement humide ; masquée fiche ouverte ; sans animation si prefers-reduced-motion. `?lluvia` (ou `?lluvia=1.5`) force, `?seco` coupe.
 - Bureau : cartes plus grandes (MINS .8 au lieu de .5) ; molette = zoom, trackpad à deux doigts = déplacement, ctrl/pincement = zoom ; clavier + − 0 et flèches.
 - Langue : selon le téléphone (fr, es, sinon en ; `?lang=xx` pour forcer). Dictionnaire `TX` dans index.html. Le titre « Les traiteurs chinois » reste en français partout.
 - Petites notes (bulle + flèche dessinée, microanimations, ~3 s) : après 30 s dans un même mode → vers l'autre mode (une seule fois par appareil, localStorage `nudgeMode`) ;

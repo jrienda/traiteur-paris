@@ -21,6 +21,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 #base>*{position:absolute;inset:0;width:100%;height:100%}
 #grain{opacity:.55}
 #paper{background-color:var(--paper)}
+/* llovizna : seulement s'il pleut à Paris (Open-Meteo) ; ?lluvia pour forcer, ?seco pour couper */
+#rain,#damp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 2.5s ease}
+#rain{mix-blend-mode:multiply}
+#damp{background:radial-gradient(ellipse 130% 100% at 50% 40%,rgba(96,116,134,.035),rgba(80,98,116,.09));mix-blend-mode:multiply}
+#app.wet #rain,#app.wet #damp{opacity:1}
+#app.focused #rain{opacity:0}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 55%,rgba(110,84,52,.10) 82%,rgba(90,66,40,.20));mix-blend-mode:multiply}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .pol{position:absolute;width:112px;height:134px;margin:-67px 0 0 -56px;cursor:pointer;transition:opacity .4s;contain:layout;box-shadow:0 .5px .6px rgba(0,0,0,.22),.8px 2.6px 3px rgba(20,15,10,.18),2px 6px 9px rgba(20,15,10,.12);}
@@ -192,6 +198,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 <div id="app" aria-label="Les traiteurs chinois — plan de Paris au trait fin avec les photos des traiteurs. Glissez, pincez pour zoomer, touchez une photo.">
 <div id="base"><div id="paper"></div><canvas id="cv"></canvas><div id="grain"></div></div>
 <div id="vig"></div>
+<div id="damp" aria-hidden="true"></div><canvas id="rain" aria-hidden="true"></canvas>
 <div id="world"></div>
 <div class="ui title"><h1>Les traiteurs chinois</h1><h2 id="sub"></h2></div>
 <a class="ui cof" href="https://buymeacoffee.com/plusquecafe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M7 6.5c-1-1.2 1-2 0-3.5"/><path class="st" d="M10.5 6.5c-1-1.2 1-2 0-3.5"/><path d="M3.5 9h11v3.2a4.6 4.6 0 0 1-4.6 4.6H8.1a4.6 4.6 0 0 1-4.6-4.6z"/><path d="M14.5 10.2h1a2 2 0 0 1 0 4h-1.3"/></svg><span>Support the project</span></a>
@@ -432,6 +439,38 @@ setInterval(()=>{if(document.hidden)return;visT++;modeT++;if(F||busy||nudging)re
   if(!doneM&&modeT>=(TEST?3:30)){doneM=true;try{localStorage.setItem('nudgeMode','1')}catch(e){}const tg=swb.find(b=>b.dataset.m!==MODE),sr=swEl.getBoundingClientRect(),br=tg.getBoundingClientRect();
     note(nm,()=>{nm.querySelector('.bx').textContent=MODE==='aquarelle'?TX.nA:TX.nP;nm.style.setProperty('--ax',Math.max(4,sr.right-(br.left+br.width/2)-7)+'px');tg.classList.add('ping')},()=>tg.classList.remove('ping'))}
   else if(!doneC&&visT>=(TEST?8:180)){doneC=true;note(nc,()=>{const r=cof.getBoundingClientRect();nc.style.setProperty('--nr',(innerWidth-r.left+(innerWidth<600?36:50))+'px');const h=nc.offsetHeight||40;if(innerWidth>=600)nc.style.setProperty('--nb',(innerHeight-r.bottom-Math.max(18,innerHeight*.03)+(r.height-h)/2)+'px');cof.classList.add('wig')},()=>cof.classList.remove('wig'))}},1000);
+/* llovizna à l'aquarelle quand il pleut à Paris */
+{const cv=$('rain'),cx=cv.getContext('2d');let on=false,run=0,last=0,drops=[],blooms=[],I=1,W=0,H=0,D=1;
+ const force=Q.has('lluvia')||Q.has('pluie')||Q.has('rain'),dry=Q.has('seco');
+ const size=()=>{D=Math.min(devicePixelRatio||1,1.5);W=app.clientWidth;H=app.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)};
+ const ang=.21;// légère pente : vent d'ouest
+ const drop=(y)=>({x:Math.random()*(W+H*ang)-H*ang,y:y??-30-Math.random()*H*.3,l:12+Math.random()*24,v:300+Math.random()*320,w:.7+Math.random()*.8,a:.2+Math.random()*.25,e:H*(.25+Math.random()*.85)});
+ const bloom=(x,y)=>({x,y,r:0,R:7+Math.random()*18,t:0,T:1.8+Math.random()*1.8,a:.09+Math.random()*.09});
+ function fill(){const n=Math.min(320,Math.round(W*H/4200*I));drops=[];for(let i=0;i<n;i++)drops.push(drop(Math.random()*H))}
+ function tick(t){run=0;if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+   if(document.hidden||app.classList.contains('focused')){last=0;run=requestAnimationFrame(tick);return}
+   cx.clearRect(0,0,W,H);
+   for(const b of blooms){b.t+=dt;const k=b.t/b.T;b.r=b.R*(1-Math.pow(1-Math.min(1,k*1.6),3));const a=b.a*(1-k);
+     const g=cx.createRadialGradient(b.x,b.y,b.r*.2,b.x,b.y,b.r);g.addColorStop(0,`rgba(96,118,138,${a*.35})`);g.addColorStop(.8,`rgba(84,106,128,${a*.6})`);g.addColorStop(1,`rgba(70,92,114,${a})`);
+     cx.fillStyle=g;cx.beginPath();cx.ellipse(b.x,b.y,b.r,b.r*.72,0,0,7);cx.fill()}
+   blooms=blooms.filter(b=>b.t<b.T);
+   cx.lineCap='round';
+   for(const d of drops){const dy=d.v*dt;d.y+=dy;d.x+=dy*ang;
+     const hx=d.x,hy=d.y,tx=hx-d.l*ang,ty=hy-d.l;const g=cx.createLinearGradient(tx,ty,hx,hy);
+     g.addColorStop(0,'rgba(92,112,130,0)');g.addColorStop(1,`rgba(82,104,124,${d.a})`);cx.strokeStyle=g;cx.lineWidth=d.w;
+     cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(hx,hy);cx.stroke();
+     if(d.y>d.e){if(Math.random()<.3&&blooms.length<60)blooms.push(bloom(d.x,d.y));Object.assign(d,drop())}}
+   run=requestAnimationFrame(tick)}
+ function set(w,inten){I=inten||1;if(w===on){if(on)fill();return}on=w;app.classList.toggle('wet',on);
+   if(on&&!RM){size();fill();last=0;if(!run)run=requestAnimationFrame(tick)}else if(!on){setTimeout(()=>{if(!on)cx.clearRect(0,0,W,H)},2600)}}
+ addEventListener('resize',()=>{if(on&&!RM){size();fill()}});
+ async function check(){if(dry)return set(false);if(force)return set(true,+Q.get('lluvia')||1);
+   try{let c=null;try{c=JSON.parse(sessionStorage.getItem('meteo')||'null')}catch(e){}
+     if(!c||Date.now()-c.t>14*60e3){const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current=precipitation,rain,showers,weather_code&timezone=Europe%2FParis');
+       const j=await r.json();c={t:Date.now(),p:+(j.current?.precipitation||0),w:+(j.current?.weather_code||0)};try{sessionStorage.setItem('meteo',JSON.stringify(c))}catch(e){}}
+     const wc=c.w,wet=(wc>=51&&wc<=67)||(wc>=80&&wc<=82)||wc>=95||c.p>.05;
+     set(wet,wc>=51&&wc<=57?.6:wc===65||wc===82||wc>=95||c.p>2?1.5:1)}catch(e){}}
+ check();setInterval(check,15*60e3)}
 {const t=+Q.get('t');if(t&&byId.has(t)&&document.querySelector(`#world .pol[data-id="${t}"]`)){setTimeout(()=>open(t),350);try{Q.delete('t');history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q:''))}catch(e){}}}
 })()</script>
 </body>
