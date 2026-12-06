@@ -855,6 +855,25 @@
    "date": "2026-12-04",
    "front": "photos/75/front.webp",
    "illu": "photos/75/illu-2431e22f.webp"
+  },
+  {
+   "id": 78,
+   "date": "2026-12-06",
+   "front": "photos/78/front.webp",
+   "cut": "photos/78/cut.webp"
+  },
+  {
+   "id": 85,
+   "date": "2026-12-06",
+   "front": "photos/85/front.webp",
+   "cut": "photos/85/cut.webp"
+  },
+  {
+   "id": 315,
+   "date": "2026-12-06",
+   "front": "photos/315/front.webp",
+   "cut": "photos/315/cut.webp",
+   "provisional": true
   }
  ]
 }

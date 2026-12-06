@@ -3413,6 +3413,17 @@
    "lng": 2.3730341,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=La%20Grande%20Muraille%2C%2021%20Av.%20Jean%20Jaur%C3%A8s%2C%2075019%20Paris&query_place_id=ChIJy3T4o9lt5kcR1xU0oIGBAnI",
    "r": 0.42
+  },
+  {
+   "id": 315,
+   "label": "83b",
+   "name": "Le Dragon d'Or",
+   "address": "110 Rue de Belleville, 75020 Paris",
+   "arr": "20e",
+   "lat": 48.8745283,
+   "lng": 2.3872291,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Le%20Dragon%20d%27Or%2C%20110%20Rue%20de%20Belleville%2C%2075020%20Paris&query_place_id=ChIJX_bFbupt5kcR-f6YtFl_IMI",
+   "r": -0.55
   }
  ]
 }
