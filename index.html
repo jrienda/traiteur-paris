@@ -440,12 +440,31 @@ setInterval(()=>{if(document.hidden)return;visT++;modeT++;if(F||busy||nudging)re
     note(nm,()=>{nm.querySelector('.bx').textContent=MODE==='aquarelle'?TX.nA:TX.nP;nm.style.setProperty('--ax',Math.max(4,sr.right-(br.left+br.width/2)-7)+'px');tg.classList.add('ping')},()=>tg.classList.remove('ping'))}
   else if(!doneC&&visT>=(TEST?8:180)){doneC=true;note(nc,()=>{const r=cof.getBoundingClientRect();nc.style.setProperty('--nr',(innerWidth-r.left+(innerWidth<600?36:50))+'px');const h=nc.offsetHeight||40;if(innerWidth>=600)nc.style.setProperty('--nb',(innerHeight-r.bottom-Math.max(18,innerHeight*.03)+(r.height-h)/2)+'px');cof.classList.add('wig')},()=>cof.classList.remove('wig'))}},1000);
 /* llovizna à l'aquarelle quand il pleut à Paris */
-{const cv=$('rain'),cx=cv.getContext('2d');let on=false,run=0,last=0,drops=[],blooms=[],I=1,W=0,H=0,D=1;
+{const cv=$('rain'),cx=cv.getContext('2d');let on=false,run=0,last=0,drops=[],blooms=[],smears=[],I=1,W=0,H=0,D=1;const mc=$('cv');let smR0=null;
  const force=Q.has('lluvia')||Q.has('pluie')||Q.has('rain'),dry=Q.has('seco');
  const size=()=>{D=Math.min(devicePixelRatio||1,1.5);W=app.clientWidth;H=app.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)};
  const ang=.21;// légère pente : vent d'ouest
  const drop=(y)=>({x:Math.random()*(W+H*ang)-H*ang,y:y??-30-Math.random()*H*.3,l:12+Math.random()*24,v:300+Math.random()*320,w:.7+Math.random()*.8,a:.2+Math.random()*.25,e:H*(.25+Math.random()*.85)});
  const bloom=(x,y)=>({x,y,r:0,R:7+Math.random()*18,t:0,T:1.8+Math.random()*1.8,a:.09+Math.random()*.09});
+ /* tinte mouillée : sous une tache, l'encre du plan se dilue, coule un peu, puis sèche (le plan revient exactement) */
+ const mk=(n)=>{const c=document.createElement('canvas');c.width=c.height=n;return [c,c.getContext('2d')]};
+ function smear(x,y,R){if(RM||app.classList.contains('focused'))return;const mr=mc.getBoundingClientRect(),ar=app.getBoundingClientRect();if(!mr.width||mc.style.display==='none')return;
+   const k=mc.width/mr.width,pr=Math.round(R*1.5*k),n=2*pr,x0=Math.round((ar.left+x-mr.left)*k)-pr,y0=Math.round((ar.top+y-mr.top)*k)-pr;
+   if(x0<0||y0<0||x0+n>mc.width||y0+n>mc.height)return;
+   for(const m of smears)if(Math.abs(m.x0-x0)<(m.n+n)/2&&Math.abs(m.y0-y0)<(m.n+n)/2)return;
+   const [o,og]=mk(n);og.drawImage(mc,x0,y0,n,n,0,0,n,n);
+   const [b,bg]=mk(n);const put=(bl,dy,sy,a)=>{bg.filter=bl?`blur(${bl*k}px)`:'none';bg.globalAlpha=a;bg.drawImage(o,0,dy*k,n,n*sy)};
+   put(3.2,2.2,1.07,.55);put(1.3,1,1.03,.8);put(0,0,1,.3);bg.filter='none';bg.globalAlpha=1;
+   const [m,mg]=mk(n);for(let i=0;i<3;i++){const c0=n/2+(Math.random()-.5)*n*.16,c1=n/2+(Math.random()-.5)*n*.12,rr=n*(.3+Math.random()*.12);
+     const g=mg.createRadialGradient(c0,c1,rr*.35,c0,c1,rr);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(1,'rgba(0,0,0,0)');mg.fillStyle=g;mg.fillRect(0,0,n,n)}
+   bg.globalCompositeOperation='destination-in';bg.drawImage(m,0,0);
+   const [w,wg]=mk(n);wg.drawImage(o,0,0);wg.globalCompositeOperation='destination-out';wg.drawImage(m,0,0);wg.globalCompositeOperation='source-over';wg.drawImage(b,0,0);
+   smears.push({x0,y0,n,o,w,t:0,T:7+Math.random()*5})}
+ function drawSmears(dt){if(smR0!==R0){smears=[];smR0=R0;return}if(!smears.length)return;
+   ctx.save();ctx.setTransform(1,0,0,1,0,0);
+   for(const m of smears){m.t+=dt;const a=m.t>=m.T?0:m.t<.6?m.t/.6:m.t>m.T-4?(m.T-m.t)/4:1;
+     ctx.clearRect(m.x0,m.y0,m.n,m.n);ctx.globalAlpha=1-a;ctx.drawImage(m.o,m.x0,m.y0);if(a>0){ctx.globalAlpha=a;ctx.drawImage(m.w,m.x0,m.y0)}}
+   ctx.restore();smears=smears.filter(m=>m.t<m.T)}
  function fill(){const n=Math.min(320,Math.round(W*H/4200*I));drops=[];for(let i=0;i<n;i++)drops.push(drop(Math.random()*H))}
  function tick(t){run=0;if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
    if(document.hidden||app.classList.contains('focused')){last=0;run=requestAnimationFrame(tick);return}
@@ -453,16 +472,16 @@ setInterval(()=>{if(document.hidden)return;visT++;modeT++;if(F||busy||nudging)re
    for(const b of blooms){b.t+=dt;const k=b.t/b.T;b.r=b.R*(1-Math.pow(1-Math.min(1,k*1.6),3));const a=b.a*(1-k);
      const g=cx.createRadialGradient(b.x,b.y,b.r*.2,b.x,b.y,b.r);g.addColorStop(0,`rgba(96,118,138,${a*.35})`);g.addColorStop(.8,`rgba(84,106,128,${a*.6})`);g.addColorStop(1,`rgba(70,92,114,${a})`);
      cx.fillStyle=g;cx.beginPath();cx.ellipse(b.x,b.y,b.r,b.r*.72,0,0,7);cx.fill()}
-   blooms=blooms.filter(b=>b.t<b.T);
+   blooms=blooms.filter(b=>b.t<b.T);drawSmears(dt);
    cx.lineCap='round';
    for(const d of drops){const dy=d.v*dt;d.y+=dy;d.x+=dy*ang;
      const hx=d.x,hy=d.y,tx=hx-d.l*ang,ty=hy-d.l;const g=cx.createLinearGradient(tx,ty,hx,hy);
      g.addColorStop(0,'rgba(92,112,130,0)');g.addColorStop(1,`rgba(82,104,124,${d.a})`);cx.strokeStyle=g;cx.lineWidth=d.w;
      cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(hx,hy);cx.stroke();
-     if(d.y>d.e){if(Math.random()<.3&&blooms.length<60)blooms.push(bloom(d.x,d.y));Object.assign(d,drop())}}
+     if(d.y>d.e){if(Math.random()<.3&&blooms.length<60){const b=bloom(d.x,d.y);blooms.push(b);if(Math.random()<.75)smear(b.x,b.y,b.R)}Object.assign(d,drop())}}
    run=requestAnimationFrame(tick)}
  function set(w,inten){I=inten||1;if(w===on){if(on)fill();return}on=w;app.classList.toggle('wet',on);
-   if(on&&!RM){size();fill();last=0;if(!run)run=requestAnimationFrame(tick)}else if(!on){setTimeout(()=>{if(!on)cx.clearRect(0,0,W,H)},2600)}}
+   if(on&&!RM){size();fill();last=0;if(!run)run=requestAnimationFrame(tick)}else if(!on){setTimeout(()=>{if(!on){cx.clearRect(0,0,W,H);for(const m of smears)m.t=m.T;drawSmears(0)}},2600)}}
  addEventListener('resize',()=>{if(on&&!RM){size();fill()}});
  async function check(){if(dry)return set(false);if(force)return set(true,+Q.get('lluvia')||1);
    try{let c=null;try{c=JSON.parse(sessionStorage.getItem('meteo')||'null')}catch(e){}
