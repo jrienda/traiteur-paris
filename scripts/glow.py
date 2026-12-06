@@ -52,8 +52,8 @@ SPOTS = {
 # image = dernière pour boucler) posés sur la zone (x, y, w, h) de l'illu, bords fondus.
 CLIPS = {
     91: [{"src": "photos/91/cola-58108e78.mp4", "box": (545, 760, 150, 120)}],  # le chat remue la queue
-    26: [{"src": "photos/26/toldo-e24be81a.mp4", "box": (505, 345, 440, 140)}],  # Traiteur de la Gare : le toldo ondule
-    60: [{"src": "photos/60/toldo-c9b6c769.mp4", "box": (40, 262, 910, 290)}],  # Traiteur Chinois : le toldo et son rabat
+    26: [{"src": "photos/26/toldo-7660ae36.mp4", "box": (500, 370, 450, 124), "maskimg": "photos/26/toldo-mask-4c1a8ef3.png"}],  # Traiteur de la Gare : le toldo ondule
+    60: [{"src": "photos/60/toldo-d0b8443c.mp4", "box": (40, 310, 916, 262), "maskimg": "photos/60/toldo-mask-33474654.png"}],  # Traiteur Chinois : le toldo et son rabat
     57: [{"src": "photos/57/plantes-7d9e3437.mp4", "box": (820, 560, 310, 190)}],  # Aux Délices de Gambetta : les plantes de la vitrine
     49: [{"src": "photos/49/plantes-44d96143.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
     62: [{"src": "photos/62/lanterne0-9c55d9f6.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-db6e69c9.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent
@@ -162,7 +162,7 @@ def main():
         H, W = rgba.shape[:2]
         for c in CLIPS.get(v["id"], []):
             x, y, w, h = c["box"]
-            out.append({"fx": "clip", "src": c["src"], "x": x / W, "y": y / H, "w": w / W, "h": h / H, "ar": W / H, **({"mask": c["mask"]} if c.get("mask") else {})})
+            out.append({"fx": "clip", "src": c["src"], "x": x / W, "y": y / H, "w": w / W, "h": h / H, "ar": W / H, **({"mask": c["mask"]} if c.get("mask") else {}), **({"mi": c["maskimg"]} if c.get("maskimg") else {})})
         v["glow"] = out
         print(v["id"], [o["src"] for o in out])
     VISITS.write_text(json.dumps(data, ensure_ascii=False, indent=1))

@@ -162,6 +162,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 @keyframes glowin{to{opacity:1}}
 @keyframes neon{0%,100%{opacity:.45}5%{opacity:.85}7%{opacity:.2}9%{opacity:.5}16%{opacity:.4}19%{opacity:1}20%{opacity:.15}22%{opacity:.55}33%{opacity:.4}37%{opacity:.75}39%{opacity:.1}41%{opacity:.45}52%{opacity:.5}55%{opacity:.9}56%{opacity:.25}58%{opacity:.45}66%{opacity:.35}69%{opacity:.8}70%{opacity:.05}72%{opacity:.6}74%{opacity:.4}84%{opacity:.5}87%{opacity:1}88%{opacity:.3}90%{opacity:.45}}
 @keyframes lamp{0%{opacity:1}100%{opacity:.55}}
+.fc .cutv img.glow,.fc .cutv video.clip{transition-property:opacity,filter;transition-duration:.6s,.45s}
+/* en tournant la fiche : les détails vivants s'effacent (Safari perd le masque des vidéos en 3D) et reviennent au recto */
+.fc.turn .cutv img.glow,.fc.turn .cutv video.clip{filter:opacity(0);transition:filter .12s linear}
+.fc.flip .cutv img.glow,.fc.flip .cutv video.clip{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.fc .cutv img.glow{opacity:1}.fc .cutv img.glow.neon{opacity:.45}}
 .pol.cut .cutimg,.fc .cutv img{position:absolute;left:-22px;width:156px;top:0;height:118px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 .pol.cut .cap,.fc .cutv .cap{position:absolute;left:-22px;width:156px;bottom:0;height:16px;padding:0;overflow:visible}
@@ -382,12 +386,14 @@ function cardSnap(){if(!F)return;const fc=F.fc,cur=getComputedStyle(fc).transfor
 function sizeInfo(fc){const im=fc.querySelector('.front img'),c=fc.querySelector('.info .card');if(!im||!c)return;const m=(im.style.backgroundImage||'').match(/url\(["']?([^"')]+)/),u=m?m[1]:im.currentSrc;if(!u)return;
   const g=new Image();g.onload=()=>{const W0=im.offsetWidth,H0=im.offsetHeight,ar=g.naturalWidth/g.naturalHeight;let w=Math.min(W0,H0*ar),h=w/ar;const iw=w*.9,ih=h*.9;
     Object.assign(c.style,{left:(im.offsetLeft+(W0-iw)/2).toFixed(2)+'px',top:(im.offsetTop+H0-h+(h-ih)/2).toFixed(2)+'px',width:iw.toFixed(2)+'px',height:ih.toFixed(2)+'px'})};g.src=u}
-function flipF(){if(F)F.fc.classList.toggle('flip')}
+function flipF(){if(!F)return;const fc=F.fc,fl=fc.querySelector('.fl');fc.classList.add('turn');fc.querySelectorAll('video.clip').forEach(v=>v.pause());
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fc.classList.toggle('flip')));
+  if(fl&&!fl._t){fl._t=1;fl.addEventListener('transitionend',e=>{if(e.target!==fl||e.propertyName!=='transform'||fc.classList.contains('flip'))return;fc.classList.remove('turn');fc.querySelectorAll('video.clip').forEach(v=>v.play().catch(()=>{}))})}}
 const PIN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.6-4.2 4.6-7.9a4.6 4.6 0 0 0-9.2 0c0 3.7 4.6 7.9 4.6 7.9z"/><circle cx="8" cy="6.6" r="1.7"/></svg>';
 function infoHTML(it,box){const fs=it.n.length>26?8.5:it.n.length>17?10:12;
   return `<div class="side back info"><div class="card" style="${box}"><span class="ar">Paris ${esc(it.a)}</span><h3 style="font-size:${fs}px">${esc(it.n)}</h3><hr><p>${esc(it.ad)}</p>${it.gm?`<a href="${esc(it.gm)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="${TX.maps}" title="${TX.maps}">${PIN}</a>`:''}</div></div>`}
 function clipHTML(g){const dw=Math.min(156,134*g.ar),dh=dw/g.ar,ox=-22+(156-dw)/2,oy=134-dh;
-  return `<video class="clip${g.mask?' '+g.mask:''}" muted loop playsinline autoplay preload="auto" style="left:${(ox+g.x*dw).toFixed(2)}px;top:${(oy+g.y*dh).toFixed(2)}px;width:${(g.w*dw).toFixed(2)}px;height:${(g.h*dh).toFixed(2)}px"><source src="${g.src}" type="video/mp4"><source src="${g.src.replace(/\.mp4$/,'.webm')}" type="video/webm"></video>`}
+  return `<video class="clip${g.mask?' '+g.mask:''}" muted loop playsinline autoplay preload="auto" style="${g.mi?`-webkit-mask:url(${g.mi}) 0 0/100% 100% no-repeat;mask:url(${g.mi}) 0 0/100% 100% no-repeat;`:''}left:${(ox+g.x*dw).toFixed(2)}px;top:${(oy+g.y*dh).toFixed(2)}px;width:${(g.w*dw).toFixed(2)}px;height:${(g.h*dh).toFixed(2)}px"><source src="${g.src}" type="video/mp4"><source src="${g.src.replace(/\.mp4$/,'.webm')}" type="video/webm"></video>`}
 function open(id){if(busy||F)return;const it=byId.get(id),d=dev.get(id),src=document.querySelector(`.pol[data-id="${id}"]`);if(!src)return;busy=true;
   const fc=document.createElement('div');const cut=d&&d.cut;const two=false;fc.className='fc';fc.setAttribute('role','dialog');fc.setAttribute('aria-label',it.n);fc.tabIndex=0;CZ={z:1,px:0,py:0};
   const box='left:0;top:0;width:112px;height:134px';
