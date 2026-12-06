@@ -60,7 +60,7 @@ CLIPS = {
     211: [{"src": "photos/211/lanterne0-eb25e9e5.mp4", "box": (626, 432, 120, 130)}, {"src": "photos/211/lanterne1-85e9229d.mp4", "box": (850, 432, 120, 130)}],  # Délices d'Asie : les deux lanternes se balancent
     315: [{"src": "photos/315/passant-ba50ba12.mp4", "box": (225, 470, 950, 380), "mask": "rect"}],  # Le Dragon d'Or : le passant traverse la vitrine
     67: [{"src": "photos/67/lanterne0-50130ee4.mp4", "box": (332, 440, 90, 110)}, {"src": "photos/67/lanterne1-f2fa55d3.mp4", "box": (442, 440, 90, 110)}, {"src": "photos/67/lanterne2-bcd85f96.mp4", "box": (953, 440, 90, 110)}, {"src": "photos/67/lanterne3-e67d9056.mp4", "box": (1075, 440, 90, 110)}],  # L'Etoile de Mer : les quatre lanternes se balancent
-    97: [{"src": "photos/97/lanterne0-c30f2e28.mp4", "box": (388, 500, 90, 215)}, {"src": "photos/97/lanterne1-60b14e18.mp4", "box": (775, 495, 90, 220)}],  # Asie Ye : les deux noeuds chinois se balancent
+    97: [{"src": "photos/97/lanterne0-69540eea.mp4", "box": (400, 505, 106, 208), "mask": "rect"}, {"src": "photos/97/lanterne1-a00a65c2.mp4", "box": (738, 498, 114, 214), "mask": "rect"}],  # Asie Ye : les deux noeuds chinois se balancent
 }
 
 
