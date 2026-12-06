@@ -63,7 +63,7 @@ nom versionné `illu-<hash>` car /photos est en cache un an : ne jamais réécri
 - **Détails qui respirent** (carte ouverte seulement, mode Illustration) : champ `glow` de visits.json, généré par
   `scripts/glow.py` (zones à la main dans `SPOTS`/`CLIPS`). `neon` = halo de néon autour des lettres (jamais dessus) qui grésille en continu (99 Gourmet Royal, 102 Panda Fast Food, 187 Royal Seng ; vert : 206 Thé Vert),
   `lamp` = lampes qui respirent (91, 188 Chez Line), `spot` = focos qui éclairent le bandeau (58 Laolao), `clip` = petit vidéo Opper en boucle posé sur une zone (91 : le chat remue la queue ; toldos 26, 60 ;
-  plantes 49, 57 ; lanternes 62, 211 — `<nom>-<hash>.mp4` + `.webm`). Recette : recadrage de l'aquarelle sur papier → wan3.0,
+  plantes 49, 57 ; lanternes 62, 211 ; passant 315 Le Dragon d'Or — `<nom>-<hash>.mp4` + `.webm`). Passant (sujet qui traverse) : sans last_image, fond vide = médiane des images, la fin fond vers ce fond vide puis réapparition (pas de fondu croisé direct) ; caisse large → `"mask": "rect"` dans CLIPS (masque rectangulaire à bords doux au lieu de l'ellipse). Recette : recadrage de l'aquarelle sur papier → wan3.0,
   image = last_image, 4 s 720p (0,40 $), puis découpe sur la zone `box` de CLIPS (ffmpeg, ×2, lutrgb +3/+2/+3), en retirant les images du « saut » final et en fondant la fin dans le début (0,8 s) pour une boucle sans couture. Désactivé si prefers-reduced-motion. Relancer glow.py si l'illu d'un de ces lieux change.
 - Version exacte d'avant les aquarelles : branche git `version-fotos` (= main juste avant les aquarelles) (seulement si Javier demande de revenir à ce code-là).
 

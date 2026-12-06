@@ -876,7 +876,19 @@
    "front": "photos/315/front.webp",
    "cut": "photos/315/cut.webp",
    "provisional": true,
-   "illu": "photos/315/illu-09d74c3d.webp"
+   "illu": "photos/315/illu-09d74c3d.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/315/passant-ba50ba12.mp4",
+     "x": 0.16071428571428573,
+     "y": 0.5070118662351673,
+     "w": 0.6785714285714286,
+     "h": 0.4099244875943905,
+     "ar": 1.5102481121898597,
+     "mask": "rect"
+    }
+   ]
   }
  ]
 }

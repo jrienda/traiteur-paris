@@ -58,6 +58,7 @@ CLIPS = {
     49: [{"src": "photos/49/plantes-44d96143.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
     62: [{"src": "photos/62/lanterne0-9c55d9f6.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-db6e69c9.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent
     211: [{"src": "photos/211/lanterne0-eb25e9e5.mp4", "box": (626, 432, 120, 130)}, {"src": "photos/211/lanterne1-85e9229d.mp4", "box": (850, 432, 120, 130)}],  # Délices d'Asie : les deux lanternes se balancent
+    315: [{"src": "photos/315/passant-ba50ba12.mp4", "box": (225, 470, 950, 380), "mask": "rect"}],  # Le Dragon d'Or : le passant traverse la vitrine
 }
 
 
@@ -159,7 +160,7 @@ def main():
         H, W = rgba.shape[:2]
         for c in CLIPS.get(v["id"], []):
             x, y, w, h = c["box"]
-            out.append({"fx": "clip", "src": c["src"], "x": x / W, "y": y / H, "w": w / W, "h": h / H, "ar": W / H})
+            out.append({"fx": "clip", "src": c["src"], "x": x / W, "y": y / H, "w": w / W, "h": h / H, "ar": W / H, **({"mask": c["mask"]} if c.get("mask") else {})})
         v["glow"] = out
         print(v["id"], [o["src"] for o in out])
     VISITS.write_text(json.dumps(data, ensure_ascii=False, indent=1))

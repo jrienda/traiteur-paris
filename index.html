@@ -146,6 +146,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 #world .pol.cut{box-shadow:none;filter:none;background:none}
 #world .pol.cut:after{display:none}
 .fc .cutv video.clip{position:absolute;pointer-events:none;object-fit:fill;opacity:0;transition:opacity .6s .7s;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+.fc .cutv video.clip.rect{-webkit-mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 #app.focused .fc.up .cutv video.clip{opacity:1}
 @media(prefers-reduced-motion:reduce){.fc .cutv video.clip{display:none}}
 .fc .cutv img.glow{mix-blend-mode:screen;background:none!important;opacity:0;animation:glowin .9s .45s ease-out forwards}
@@ -379,7 +380,7 @@ const PIN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-wid
 function infoHTML(it,box){const fs=it.n.length>26?8.5:it.n.length>17?10:12;
   return `<div class="side back info"><div class="card" style="${box}"><span class="ar">Paris ${esc(it.a)}</span><h3 style="font-size:${fs}px">${esc(it.n)}</h3><hr><p>${esc(it.ad)}</p>${it.gm?`<a href="${esc(it.gm)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="${TX.maps}" title="${TX.maps}">${PIN}</a>`:''}</div></div>`}
 function clipHTML(g){const dw=Math.min(156,134*g.ar),dh=dw/g.ar,ox=-22+(156-dw)/2,oy=134-dh;
-  return `<video class="clip" muted loop playsinline autoplay preload="auto" style="left:${(ox+g.x*dw).toFixed(2)}px;top:${(oy+g.y*dh).toFixed(2)}px;width:${(g.w*dw).toFixed(2)}px;height:${(g.h*dh).toFixed(2)}px"><source src="${g.src}" type="video/mp4"><source src="${g.src.replace(/\.mp4$/,'.webm')}" type="video/webm"></video>`}
+  return `<video class="clip${g.mask?' '+g.mask:''}" muted loop playsinline autoplay preload="auto" style="left:${(ox+g.x*dw).toFixed(2)}px;top:${(oy+g.y*dh).toFixed(2)}px;width:${(g.w*dw).toFixed(2)}px;height:${(g.h*dh).toFixed(2)}px"><source src="${g.src}" type="video/mp4"><source src="${g.src.replace(/\.mp4$/,'.webm')}" type="video/webm"></video>`}
 function open(id){if(busy||F)return;const it=byId.get(id),d=dev.get(id),src=document.querySelector(`.pol[data-id="${id}"]`);if(!src)return;busy=true;
   const fc=document.createElement('div');const cut=d&&d.cut;const two=false;fc.className='fc';fc.setAttribute('role','dialog');fc.setAttribute('aria-label',it.n);fc.tabIndex=0;CZ={z:1,px:0,py:0};
   const box='left:0;top:0;width:112px;height:134px';
