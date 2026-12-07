@@ -3424,6 +3424,39 @@
    "lng": 2.3872291,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Le%20Dragon%20d%27Or%2C%20110%20Rue%20de%20Belleville%2C%2075020%20Paris&query_place_id=ChIJX_bFbupt5kcR-f6YtFl_IMI",
    "r": -0.55
+  },
+  {
+   "id": 316,
+   "label": "19b",
+   "name": "Rapid'Asie",
+   "address": "156 Av. Ledru-Rollin, 75011 Paris",
+   "arr": "11e",
+   "lat": 48.8559936,
+   "lng": 2.3790275,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Rapid%27Asie%2C%20156%20Av.%20Ledru-Rollin%2C%2075011%20Paris&query_place_id=ChIJFwUC5fdt5kcRoNoT1odH3i4",
+   "r": 0.16
+  },
+  {
+   "id": 317,
+   "label": "20b",
+   "name": "Lac de Chine",
+   "address": "97 Av. Ledru-Rollin, 75011 Paris",
+   "arr": "11e",
+   "lat": 48.8521173,
+   "lng": 2.3763805,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Lac%20de%20Chine%2C%2097%20Av.%20Ledru-Rollin%2C%2075011%20Paris&query_place_id=ChIJZ-azOAZy5kcRRCDJnWgjeS0",
+   "r": 1.46
+  },
+  {
+   "id": 318,
+   "label": "154b",
+   "name": "Tafa",
+   "address": "22 Rue des Petits Champs, 75002 Paris",
+   "arr": "2e",
+   "lat": 48.8668239,
+   "lng": 2.3368179,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Tafa%2C%2022%20Rue%20des%20Petits%20Champs%2C%2075002%20Paris&query_place_id=ChIJrV4H1zpu5kcRpRR0ng6Ikgw",
+   "r": -1.26
   }
  ]
 }
