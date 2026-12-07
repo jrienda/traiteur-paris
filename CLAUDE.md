@@ -27,7 +27,7 @@ Javier envoie 1 ou 2 photos et dit « añade esto ».
      le résultat (nom, adresse, carte/lien) et lui demander de confirmer avec **deux boutons « Sí » / « No »** (AskUserQuestion)
      AVANT d'écrire quoi que ce soit. Si « Sí » : l'ajouter (id = max+1, label du type `40b`, r aléatoire entre -2.6 et 2.6),
      puis relancer add_photo.py. Si « No » : demander l'adresse.
-   - Après chaque ajout, marquer aussi le lieu comme visité dans l'app de tramos (artifact a7a27ec2-…, doc data/users/<id>/progreso, champ done).
+   - Après chaque ajout, marquer aussi le lieu comme visité dans l'app de tramos (artifact a7a27ec2-…, doc data/users/<id>/progreso, champ done ; champ gone = lieux que Javier a marqués « No existe » dans l'app : ils sortent de la route et des totaux).
 3. Vérifie `data/visits.json`, commit (`Ajoute <nom>`), push sur `main` → Vercel publie seul (~1 min).
 4. Génère l'illustration aquarelle (voir « Illustration aquarelle » ci-dessous) ; si c'est impossible, le lieu reste
    « en attente » et s'affiche avec sa photo — ne bloque pas l'ajout pour ça.
