@@ -62,6 +62,7 @@ CLIPS = {
     98: [{"src": "photos/98/toldo-10e85c76.mp4", "box": (159, 281, 1081, 197), "maskimg": "photos/98/toldo-mask-df006c51.png"}],  # Aux Saveurs Secrétan : le toldo ondule
     219: [{"src": "photos/219/toldo-6b7ae4f1.mp4", "box": (264, 237, 918, 164), "maskimg": "photos/219/toldo-mask-7538a382.png"}],  # Lys d'Asia : le toldo ondule
     29: [{"src": "photos/29/toldo-6c863a17.mp4", "box": (137, 310, 712, 98), "maskimg": "photos/29/toldo-mask-cf88c3da.png"}],  # Maison LY's : le toldo ondule
+    94: [{"src": "photos/94/arbre-3e56bd7c.mp4", "box": (935, 0, 303, 394), "maskimg": "photos/94/arbre-mask-09bfbd2a.png"}],  # Kim Long : les feuilles de l'arbre frémissent (aller-retour)
     57: [{"src": "photos/57/plantes-7d9e3437.mp4", "box": (820, 560, 310, 190)}],  # Aux Délices de Gambetta : les plantes de la vitrine
     49: [{"src": "photos/49/plantes-44d96143.mp4", "box": (785, 585, 165, 125)}],  # Kangdu : les plantes de la vitrine
     62: [{"src": "photos/62/lanterne0-9c55d9f6.mp4", "box": (634, 465, 90, 130)}, {"src": "photos/62/lanterne1-db6e69c9.mp4", "box": (826, 467, 90, 130)}],  # Palais de Pelleport : les deux lanternes se balancent

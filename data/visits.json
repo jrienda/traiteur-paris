@@ -1053,7 +1053,19 @@
    "date": "2026-12-07",
    "front": "photos/94/front.webp",
    "cut": "photos/94/cut.webp",
-   "illu": "photos/94/illu-e5cf5536.webp"
+   "illu": "photos/94/illu-e5cf5536.webp",
+   "glow": [
+    {
+     "fx": "clip",
+     "src": "photos/94/arbre-3e56bd7c.mp4",
+     "x": 0.6678571428571428,
+     "y": 0.0,
+     "w": 0.21642857142857144,
+     "h": 0.4160506863780359,
+     "ar": 1.478352692713833,
+     "mi": "photos/94/arbre-mask-09bfbd2a.png"
+    }
+   ]
   }
  ]
 }
