@@ -3457,6 +3457,17 @@
    "lng": 2.3368179,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=Tafa%2C%2022%20Rue%20des%20Petits%20Champs%2C%2075002%20Paris&query_place_id=ChIJrV4H1zpu5kcRpRR0ng6Ikgw",
    "r": -1.26
+  },
+  {
+   "id": 319,
+   "label": "159b",
+   "name": "Délices de Buci",
+   "address": "14 Rue de Buci, 75006 Paris",
+   "arr": "6e",
+   "lat": 48.8540988,
+   "lng": 2.3372019,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=D%C3%A9lices%20de%20Buci%2C%2014%20Rue%20de%20Buci%2C%2075006%20Paris&query_place_id=ChIJTXRc4Nhx5kcR6r_ge6gNcSM",
+   "r": -1.94
   }
  ]
 }
