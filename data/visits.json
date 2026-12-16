@@ -1221,132 +1221,152 @@
    "date": "2026-12-16",
    "front": "photos/110/front.webp",
    "cut": "photos/110/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/110/illu-88d20f9c.webp"
   },
   {
    "id": 113,
    "date": "2026-12-16",
    "front": "photos/113/front.webp",
    "cut": "photos/113/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/113/illu-8902f78b.webp"
   },
   {
    "id": 114,
    "date": "2026-12-16",
    "front": "photos/114/front.webp",
-   "cut": "photos/114/cut.webp"
+   "cut": "photos/114/cut.webp",
+   "illu": "photos/114/illu-3891d212.webp"
   },
   {
    "id": 115,
    "date": "2026-12-16",
    "front": "photos/115/front.webp",
    "cut": "photos/115/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/115/illu-c8a7a3aa.webp"
   },
   {
    "id": 116,
    "date": "2026-12-16",
    "front": "photos/116/front.webp",
-   "cut": "photos/116/cut.webp"
+   "cut": "photos/116/cut.webp",
+   "illu": "photos/116/illu-d6342013.webp"
   },
   {
    "id": 119,
    "date": "2026-12-16",
    "front": "photos/119/front.webp",
-   "cut": "photos/119/cut.webp"
+   "cut": "photos/119/cut.webp",
+   "illu": "photos/119/illu-f4d29249.webp"
   },
   {
    "id": 121,
    "date": "2026-12-16",
    "front": "photos/121/front.webp",
    "cut": "photos/121/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/121/illu-bf873355.webp"
   },
   {
    "id": 122,
    "date": "2026-12-16",
    "front": "photos/122/front.webp",
-   "cut": "photos/122/cut.webp"
+   "cut": "photos/122/cut.webp",
+   "illu": "photos/122/illu-4ca5f6c0.webp"
   },
   {
    "id": 123,
    "date": "2026-12-16",
    "front": "photos/123/front.webp",
-   "cut": "photos/123/cut.webp"
+   "cut": "photos/123/cut.webp",
+   "illu": "photos/123/illu-938d9867.webp"
   },
   {
    "id": 124,
    "date": "2026-12-16",
    "front": "photos/124/front.webp",
    "cut": "photos/124/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/124/illu-d0bd2f48.webp"
   },
   {
    "id": 126,
    "date": "2026-12-16",
    "front": "photos/126/front.webp",
    "cut": "photos/126/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/126/illu-99f10fcf.webp"
   },
   {
    "id": 127,
    "date": "2026-12-16",
    "front": "photos/127/front.webp",
-   "cut": "photos/127/cut.webp"
+   "cut": "photos/127/cut.webp",
+   "illu": "photos/127/illu-5d7e2841.webp"
   },
   {
    "id": 129,
    "date": "2026-12-16",
    "front": "photos/129/front.webp",
-   "cut": "photos/129/cut.webp"
+   "cut": "photos/129/cut.webp",
+   "illu": "photos/129/illu-fbb32c10.webp"
   },
   {
    "id": 137,
    "date": "2026-12-16",
    "front": "photos/137/front.webp",
    "cut": "photos/137/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/137/illu-32b773c6.webp"
   },
   {
    "id": 139,
    "date": "2026-12-16",
    "front": "photos/139/front.webp",
    "cut": "photos/139/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/139/illu-2438156f.webp"
   },
   {
    "id": 140,
    "date": "2026-12-16",
    "front": "photos/140/front.webp",
    "cut": "photos/140/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/140/illu-657f3dab.webp"
   },
   {
    "id": 141,
    "date": "2026-12-16",
    "front": "photos/141/front.webp",
    "cut": "photos/141/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/141/illu-f289f980.webp"
   },
   {
    "id": 142,
    "date": "2026-12-16",
    "front": "photos/142/front.webp",
    "cut": "photos/142/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/142/illu-2e432f56.webp"
   },
   {
    "id": 144,
    "date": "2026-12-16",
    "front": "photos/144/front.webp",
-   "cut": "photos/144/cut.webp"
+   "cut": "photos/144/cut.webp",
+   "illu": "photos/144/illu-b41bcd7b.webp"
   },
   {
    "id": 320,
    "date": "2026-12-16",
    "front": "photos/320/front.webp",
    "cut": "photos/320/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/320/illu-ccbf9357.webp"
   }
  ]
 }
