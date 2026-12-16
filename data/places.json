@@ -3468,6 +3468,17 @@
    "lng": 2.3372019,
    "gmaps": "https://www.google.com/maps/search/?api=1&query=D%C3%A9lices%20de%20Buci%2C%2014%20Rue%20de%20Buci%2C%2075006%20Paris&query_place_id=ChIJTXRc4Nhx5kcR6r_ge6gNcSM",
    "r": -1.94
+  },
+  {
+   "id": 320,
+   "label": "110b",
+   "name": "Le Petit Panda",
+   "address": "32 Rue Simart, 75018 Paris",
+   "arr": "18e",
+   "lat": 48.8917025,
+   "lng": 2.3470076,
+   "gmaps": "https://www.google.com/maps/search/?api=1&query=Le%20Petit%20Panda%2C%2032%20Rue%20Simart%2C%2075018%20Paris&query_place_id=ChIJ2yquBl5u5kcRuUS-2tL5Pmc",
+   "r": 1.44
   }
  ]
 }
