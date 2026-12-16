@@ -1317,25 +1317,29 @@
    "id": 130,
    "date": "2026-12-16",
    "front": "photos/130/front.webp",
-   "cut": "photos/130/cut.webp"
+   "cut": "photos/130/cut.webp",
+   "illu": "photos/130/illu-85bdf7c3.webp"
   },
   {
    "id": 131,
    "date": "2026-12-16",
    "front": "photos/131/front.webp",
-   "cut": "photos/131/cut.webp"
+   "cut": "photos/131/cut.webp",
+   "illu": "photos/131/illu-8662469e.webp"
   },
   {
    "id": 132,
    "date": "2026-12-16",
    "front": "photos/132/front.webp",
-   "cut": "photos/132/cut.webp"
+   "cut": "photos/132/cut.webp",
+   "illu": "photos/132/illu-7585dca3.webp"
   },
   {
    "id": 133,
    "date": "2026-12-16",
    "front": "photos/133/front.webp",
-   "cut": "photos/133/cut.webp"
+   "cut": "photos/133/cut.webp",
+   "illu": "photos/133/illu-861fe929.webp"
   },
   {
    "id": 134,
@@ -1348,7 +1352,8 @@
    "date": "2026-12-16",
    "front": "photos/135/front.webp",
    "cut": "photos/135/cut.webp",
-   "provisional": true
+   "provisional": true,
+   "illu": "photos/135/illu-fec771ae.webp"
   },
   {
    "id": 137,
